@@ -13,8 +13,8 @@
 # A ordem dos slides é a ordem deste arquivo. Para tirar um slide, apague o bloco.
 # ATENÇÃO: imagens e textos abaixo são EXEMPLOS – substitua pelos projetos reais.
 
-- image: /assets/img/projects/pet-depolymerization.svg
-  video: /assets/video/pet_hydrolase.mp4
+- image: /assets/img/projects/pet-hydrolase-poster.jpg
+  video: /assets/video/pet-hydrolase.mp4
   alt_en: Illustration of an enzyme breaking a PET chain into monomers
   alt_pt: Ilustração de uma enzima quebrando uma cadeia de PET em monômeros
   title_en: Enzymatic depolymerization of PET
