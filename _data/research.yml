@@ -7,7 +7,7 @@
 # Para criar uma nova linha: copie um bloco abaixo, mude o slug e crie os dois arquivos .md.
 
 - slug: enzyme-electric-fields
-  image: /assets/img/research/enzyme-electric-fields.svg
+  image: /assets/img/research/enzyme-electric-fields.png
   title_en: Enzymes & Electric Fields
   title_pt: Enzimas e Campos Elétricos
   summary_en: Studying enzyme electrostatics to unravel reaction mechanisms and guide enzyme engineering.
