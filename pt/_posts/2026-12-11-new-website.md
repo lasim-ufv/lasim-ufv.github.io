@@ -1,6 +1,7 @@
 ---
-title: O LaSIM lança seu novo site
+title: Novo website do LaSIM
+# image: /assets/img/news/website.jpg   (opcional: imagem do cartão e do topo da notícia)
 ---
-Temos o prazer de lançar o novo site do Laboratório de Simulações Moleculares! Aqui você encontra nossas linhas de pesquisa, publicações, membros da equipe e os recursos que disponibilizamos publicamente.
+Estamos lançando nosso website! Aqui iremos reportar nossos projetos, publicações e recursos científicos para a comunidade.
 
-O site está disponível em inglês e português – use o botão **EN | PT** no topo da página para trocar de idioma.
+O site está disponível em Inglês e Português – use o botão **EN | PT** para mudar a língua.

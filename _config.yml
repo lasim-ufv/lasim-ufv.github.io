@@ -52,6 +52,10 @@ lab_authors:
 # (Para forçar um artigo numa seção, use  lasim: true  ou  lasim: false  no publications.yml.)
 lasim_founded: 2026
 
+# Google Analytics 4: cole aqui o "ID da métrica" (começa com G-), entre aspas.
+# Deixe vazio ("") para desligar a contagem de acessos.
+google_analytics: "G-BPD9LXXGBC"
+
 # Idiomas. O inglês é o principal; o português fica em /pt/
 languages: ["en", "pt"]
 default_lang: en

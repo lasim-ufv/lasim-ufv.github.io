@@ -1,6 +1,7 @@
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- if page.lang == "pt" -%}{%- assign site_name = site.title_full -%}{%- else -%}{%- assign site_name = site.title_full_en -%}{%- endif -%}
 <meta charset="utf-8">
+{% include analytics.html %}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }} – {{ site_name }}</title>
 <meta name="description" content="{% if page.description %}{{ page.description | strip_html | strip }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | strip | truncatewords: 30 }}{% else %}{{ site.description | strip }}{% endif %}">

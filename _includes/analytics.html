@@ -1,0 +1,22 @@
+{%- comment -%}
+  Google Analytics 4. Só é ativado quando "google_analytics" está preenchido no _config.yml
+  e o site está publicado (não roda ao testar localmente com jekyll serve).
+  - anonymize_ip: não guarda o endereço IP completo dos visitantes.
+  - Visitantes com "Do Not Track" ou "Global Privacy Control" ligados no navegador não são contados.
+{%- endcomment -%}
+{%- if site.google_analytics and site.google_analytics != "" and jekyll.environment == "production" %}
+<script>
+  (function () {
+    var dnt = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true;
+    if (dnt) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}";
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", "{{ site.google_analytics }}", { anonymize_ip: true });
+  })();
+</script>
+{%- endif %}
