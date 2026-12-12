@@ -9,8 +9,10 @@ subtitle: Who we are and what drives our research
 <div class="split">
   <div>
     <h2>Our mission</h2>
-    <p>We use and develop methods ranging from quantum chemistry to classical molecular dynamics and machine learning to answer fundamental questions and to support the design of enzymes and catalysts.</p>
+    <p>We use and develop methods ranging from quantum chemistry to classical molecular dynamics and enhanced sampling methods to answer fundamental questions and to support the design of enzymes and catalysts.</p>
     <p>Our group trains students at all levels and collaborates with experimental and theoretical groups in Brazil and abroad.</p>
+    <h2>Our values</h2>
+    <p>We use and develop methods ranging from quantum chemistry to classical molecular dynamics and enhanced sampling methods to answer fundamental questions and to support the design of enzymes and catalysts.</p>
   </div>
   <img class="mascot-img" src="{{ '/assets/img/mascot.webp' | relative_url }}" alt="LaSIM mascot">
 </div>
