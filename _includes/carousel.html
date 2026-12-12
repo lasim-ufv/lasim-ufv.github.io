@@ -1,5 +1,7 @@
 {%- comment -%}
   Carrossel de projetos (dados em _data/carousel.yml).
+  Cada slide pode ter uma imagem (image:) ou um vídeo curto (video:, com image: opcional como capa).
+  Vídeos tocam sem som quando o slide aparece; o carrossel avança quando o vídeo termina.
   Funciona sem JavaScript (rolagem lateral com "encaixe"); com JavaScript ganha
   botões, indicadores, troca automática e navegação pelo teclado.
 {%- endcomment -%}
@@ -15,8 +17,14 @@
       {%- assign s_title = s.title_en -%}{%- assign s_caption = s.caption_en -%}{%- assign s_alt = s.alt_en -%}
     {%- endif %}
     <figure class="slide" data-slide role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ slides.size }}">
-      <div class="slide-media">
+      <div class="slide-media{% if s.video %} slide-media--video{% endif %}">
+        {%- if s.video %}
+        <video data-slide-video muted playsinline preload="{% if forloop.first %}auto{% else %}metadata{% endif %}"{% if s.image %} poster="{{ s.image | relative_url }}"{% endif %} aria-label="{{ s_alt }}" width="1200" height="900">
+          <source src="{{ s.video | relative_url }}" type="video/{% if s.video contains '.webm' %}webm{% else %}mp4{% endif %}">
+        </video>
+        {%- else %}
         <img src="{{ s.image | relative_url }}" alt="{{ s_alt }}"{% unless forloop.first %} loading="lazy"{% endunless %} width="1200" height="900">
+        {%- endif %}
       </div>
       <figcaption class="slide-caption">
         <p class="slide-counter">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} / {% if slides.size < 10 %}0{% endif %}{{ slides.size }}</p>

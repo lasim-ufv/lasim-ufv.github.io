@@ -198,10 +198,40 @@
         Array.prototype.forEach.call(s.querySelectorAll("a"), function (a) { a.tabIndex = k === i ? 0 : -1; });
       });
     }
+    // Vídeos: só o slide visível toca; os outros ficam parados no início
+    var videos = Array.prototype.map.call(slides, function (s) { return s.querySelector("[data-slide-video]"); });
+    function syncVideos() {
+      videos.forEach(function (v, k) {
+        if (!v) return;
+        if (reduce) {                                   // quem prefere menos movimento dá o play
+          v.controls = true;
+          if (k !== current) v.pause();
+          return;
+        }
+        if (k === current && !userPaused) {
+          v.loop = hoverPaused;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () { v.controls = true; videoBlocked = true; start(); });
+        } else {
+          v.pause();
+          if (k !== current) { try { v.currentTime = 0; } catch (e) { /* ignorado */ } }
+        }
+      });
+    }
+    var videoBlocked = false;
+    videos.forEach(function (v, k) {
+      if (!v) return;
+      v.addEventListener("ended", function () {
+        if (k !== current) return;
+        if (userPaused || hoverPaused) { v.currentTime = 0; if (!userPaused) v.play(); return; }
+        goTo(current + 1, false); start();
+      });
+    });
     function goTo(i, announce) {
       i = (i + n) % n;
       track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
       setActive(i);
+      syncVideos();
       if (announce && live) {
         var title = slides[i].querySelector(".slide-title");
         live.textContent = (i + 1) + " / " + n + (title ? " – " + title.textContent : "");
@@ -210,6 +240,8 @@
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() {
       stop();
+      // num slide com vídeo, quem avança é o fim do vídeo (evento "ended"), não o relógio
+      if (videos[current] && !reduce && !videoBlocked) return;
       if (!userPaused && !hoverPaused && !document.hidden) timer = setInterval(function () { goTo(current + 1, false); }, interval);
     }
     function updatePauseBtn() {
@@ -223,7 +255,7 @@
     Array.prototype.forEach.call(dots, function (d) {
       d.addEventListener("click", function () { goTo(parseInt(d.getAttribute("data-dot"), 10), true); start(); });
     });
-    if (pauseBtn) pauseBtn.addEventListener("click", function () { userPaused = !userPaused; updatePauseBtn(); start(); });
+    if (pauseBtn) pauseBtn.addEventListener("click", function () { userPaused = !userPaused; updatePauseBtn(); syncVideos(); start(); });
 
     // Teclado: setas esquerda/direita quando o carrossel está em foco
     root.addEventListener("keydown", function (e) {
@@ -231,8 +263,8 @@
       else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1, true); start(); }
     });
     // Pausa enquanto o mouse está em cima ou algo dentro tem foco
-    root.addEventListener("mouseenter", function () { hoverPaused = true; stop(); });
-    root.addEventListener("mouseleave", function () { hoverPaused = false; start(); });
+    root.addEventListener("mouseenter", function () { hoverPaused = true; stop(); if (videos[current]) videos[current].loop = true; });
+    root.addEventListener("mouseleave", function () { hoverPaused = false; if (videos[current]) videos[current].loop = false; start(); });
     root.addEventListener("focusin", function () { hoverPaused = true; stop(); });
     root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) { hoverPaused = false; start(); } });
     document.addEventListener("visibilitychange", start);
@@ -243,7 +275,7 @@
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(function () {
         var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-        if (i !== current) { setActive(Math.max(0, Math.min(n - 1, i))); start(); }
+        if (i !== current) { setActive(Math.max(0, Math.min(n - 1, i))); syncVideos(); start(); }
       }, 120);
     }, { passive: true });
     track.addEventListener("touchstart", function () { stop(); }, { passive: true });
@@ -251,6 +283,7 @@
 
     setActive(0);
     updatePauseBtn();
+    syncVideos();
     start();
   });
 

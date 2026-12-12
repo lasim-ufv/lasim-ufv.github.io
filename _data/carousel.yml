@@ -14,6 +14,7 @@
 # ATENÇÃO: imagens e textos abaixo são EXEMPLOS – substitua pelos projetos reais.
 
 - image: /assets/img/projects/pet-depolymerization.svg
+  video: /assets/video/pet_hydrolase.mp4
   alt_en: Illustration of an enzyme breaking a PET chain into monomers
   alt_pt: Ilustração de uma enzima quebrando uma cadeia de PET em monômeros
   title_en: Enzymatic depolymerization of PET
