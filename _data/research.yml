@@ -6,30 +6,30 @@
 #
 # Para criar uma nova linha: copie um bloco abaixo, mude o slug e crie os dois arquivos .md.
 
-- slug: quantum-chemistry
-  image: /assets/img/research/quantum-chemistry.svg
-  title_en: Quantum Chemistry & Reactivity
-  title_pt: Química Quântica e Reatividade
-  summary_en: Electronic-structure methods to unravel reaction mechanisms, spectroscopy and catalysis.
-  summary_pt: Métodos de estrutura eletrônica para desvendar mecanismos de reação, espectroscopia e catálise.
+- slug: enzyme-electric-fields
+  image: /assets/img/research/enzyme-electric-fields.svg
+  title_en: Enzymes & Electric Fields
+  title_pt: Enzimas e Campos Elétricos
+  summary_en: Studying enzyme electrostatics to unravel reaction mechanisms and guide enzyme engineering.
+  summary_pt: Estudamos a eletrostática de enzimas para desvendar mecanismos de reação e orientar a engenharia enzimática.
 
-- slug: biomolecular-dynamics
-  image: /assets/img/research/biomolecular-dynamics.svg
-  title_en: Biomolecular Dynamics
-  title_pt: Dinâmica de Biomoléculas
-  summary_en: Molecular dynamics of proteins, membranes and nucleic acids, from folding to ligand binding.
-  summary_pt: Dinâmica molecular de proteínas, membranas e ácidos nucleicos, do enovelamento à ligação de ligantes.
+- slug: enzyme-mining-engineering
+  image: /assets/img/research/enzyme-mining-engineering.svg
+  title_en: Enzyme Mining & Engineering
+  title_pt: Mineração e Engenharia de Enzimas
+  summary_en: Discovering new enzymes and engineering their structure and electrostatics for new-to-nature catalysis.
+  summary_pt: Descobrimos novas enzimas e projetamos suas estruturas e propriedades eletrostáticas para catálises inéditas.
 
 - slug: materials-interfaces
   image: /assets/img/research/materials-interfaces.svg
   title_en: Materials & Interfaces
   title_pt: Materiais e Interfaces
-  summary_en: Atomistic modelling of solids, surfaces, porous materials and solid–liquid interfaces.
-  summary_pt: Modelagem atomística de sólidos, superfícies, materiais porosos e interfaces sólido–líquido.
+  summary_en: Atomistic modelling of environmental waste residues, their structures and solid–liquid interfaces.
+  summary_pt: Modelagem atomística de resíduos ambientais, suas estruturas e interfaces sólido–líquido.
 
-- slug: methods-machine-learning
-  image: /assets/img/research/methods-machine-learning.svg
-  title_en: Methods & Machine Learning
-  title_pt: Métodos e Aprendizado de Máquina
-  summary_en: New simulation methods, enhanced sampling and machine-learned interatomic potentials.
-  summary_pt: Novos métodos de simulação, amostragem avançada e potenciais interatômicos por aprendizado de máquina.
+- slug: force-field-development
+  image: /assets/img/research/force-field-development.svg
+  title_en: Force Field Development
+  title_pt: Desenvolvimento de Campos de Força
+  summary_en: Development of new force field parameters to model biomolecules and materials of biotechnological interest.
+  summary_pt: Desenvolvimento de parâmetros de campos de força para modelar biomoléculas e materiais de interesse biotecnológico.

@@ -1,5 +1,5 @@
 ---
-title: Welcome to Iago kevin
+title: Welcome to Iago!
 ---
 
-Iago is a Chemical Engineering undergraduate student and was awarded a CNPq PIBIC fellowship to work on PET decrystallization simulations. Cool work in underway!
+Iago Kevin is a Chemical Engineering undergraduate student at UFV and he is at his 5th semester. We were awarded a CNPq PIBIC fellowship to sponsor his work on PET decrystallization simulations. Cool work in underway!

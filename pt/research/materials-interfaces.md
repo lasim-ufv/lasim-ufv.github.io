@@ -4,27 +4,29 @@ line: materials-interfaces
 title: Materiais e Interfaces
 permalink: /pt/research/materials-interfaces/
 ---
-<!-- Título, resumo e imagem desta linha vêm de _data/research.yml. Escreva abaixo o texto completo. -->
+<!-- Título, resumo e imagem desta linha vêm de _data/research.yml. O texto abaixo é um rascunho: edite à vontade. -->
 
 ## Visão geral
 
-Substitua este texto por uma descrição da linha de pesquisa: o problema científico, por que ele é importante e o que o grupo já contribuiu. Você pode usar **Markdown** – títulos, listas, links e imagens.
+Plásticos e resíduos industriais se comportam de forma muito diferente das moléculas em solução que a maioria das simulações descreve. Construímos modelos atomísticos de resíduos ambientais, como polímeros e poluentes persistentes, para entender sua estrutura e como interagem com água, superfícies e enzimas em interfaces sólido–líquido.
 
 ## Questões centrais
 
-- Primeira questão em aberto abordada por esta linha.
-- Segunda questão – por exemplo, como uma propriedade surge da estrutura molecular.
-- Terceira questão, possivelmente ligada a colaboradores experimentais.
+- Como são a estrutura e a dinâmica das cadeias poliméricas na superfície de um resíduo plástico?
+- Como água, íons e poluentes se organizam em interfaces sólido–líquido?
+- Quais propriedades interfaciais controlam a adsorção de enzimas e o acesso aos seus substratos?
 
-## Métodos
+## Abordagens
 
-Utilizamos DFT periódico, dinâmica molecular ab initio e campos de força clássicos.
+Modelos atomísticos de materiais amorfos e cristalinos, dinâmica molecular aditiva e polarizável, simulações de interfaces e adsorção, e cálculos de energia livre.
 
 <figure>
-  <img src="{{ '/assets/img/research/materials-interfaces.svg' | relative_url }}" alt="Ilustração">
-  <figcaption>Legenda da figura – substitua a imagem por uma figura do seu trabalho.</figcaption>
+  <img src="{{ '/assets/img/research/materials-interfaces.svg' | relative_url }}" alt="Ilustração: Materiais e Interfaces">
 </figure>
 
-## Publicações selecionadas
+## Publicações relacionadas
+
+- Polêto & Lemkul. [Structural and electronic properties of poly(ethylene terephthalate) (PET) from polarizable molecular dynamics simulations](https://doi.org/10.1021/acs.macromol.4c02109). *Macromolecules* (2025).
+- Valente et al. [Effects of the cations Li<sup>+</sup>, Na<sup>+</sup>, K<sup>+</sup>, Mg<sup>2+</sup>, or Ca<sup>2+</sup> on physicochemical properties of xanthan gum in aqueous medium](https://doi.org/10.1007/s11483-022-09773-4). *Food Biophys.* (2023).
 
 Veja a lista completa na página de [Publicações]({{ '/pt/publications/' | relative_url }}).
