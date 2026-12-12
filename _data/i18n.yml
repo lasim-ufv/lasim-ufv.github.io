@@ -42,6 +42,10 @@ en:
     search: Search by title, author, journal or year…
     no_results: No publications match your search.
     total: publications
+    lasim_heading: LaSIM publications
+    lasim_note: Work published by the group since LaSIM was founded in %YEAR%.
+    prior_heading: Before LaSIM
+    prior_note: Earlier work by the group leader, Marcelo D. Polêto, published before LaSIM was founded in %YEAR%.
   team:
     email: E-mail
   resources:
@@ -107,6 +111,10 @@ pt:
     search: Buscar por título, autor, revista ou ano…
     no_results: Nenhuma publicação corresponde à busca.
     total: publicações
+    lasim_heading: Publicações do LaSIM
+    lasim_note: Trabalhos publicados pelo grupo desde a criação do LaSIM, em %YEAR%.
+    prior_heading: Antes do LaSIM
+    prior_note: Trabalhos anteriores do líder do grupo, Marcelo D. Polêto, publicados antes da criação do LaSIM, em %YEAR%.
   team:
     email: E-mail
   resources:

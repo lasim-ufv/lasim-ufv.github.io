@@ -47,6 +47,11 @@ lab_authors:
   - "Polêto, M. D."
   - "Marcelo D. Polêto"
 
+# Ano de criação do LaSIM. Na página Publications, artigos deste ano em diante
+# aparecem em "Publicações do LaSIM"; os anteriores, em "Antes do LaSIM".
+# (Para forçar um artigo numa seção, use  lasim: true  ou  lasim: false  no publications.yml.)
+lasim_founded: 2026
+
 # Idiomas. O inglês é o principal; o português fica em /pt/
 languages: ["en", "pt"]
 default_lang: en

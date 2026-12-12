@@ -330,6 +330,13 @@ a.card-link:hover { background: none; }
 .pub-years { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 2rem; }
 .pub-years a { font-family: var(--font-mono); padding: .2em .8em; border-radius: 999px; border: 1.5px solid var(--border); color: var(--green); font-size: .82rem; }
 .pub-years a:hover { border-color: var(--green); background: var(--lime); }
+.pub-section { margin-top: 2.5rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.pub-section + .pub-section { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px dashed var(--border); }
+.pub-section-head { margin-bottom: 1.25rem; }
+.pub-section-title { font-size: clamp(1.5rem, 2.6vw, 1.9rem); display: flex; align-items: center; gap: .6rem; margin-bottom: .4rem; }
+.pub-section-count { font-family: var(--font-mono); font-size: .8rem; font-weight: 500; background: var(--lime); color: var(--green); padding: .15em .65em; border-radius: 999px; }
+.pub-section--prior .pub-section-count { background: var(--band); }
+.pub-section-note { color: var(--text-muted); margin: 0; max-width: 70ch; }
 .pub-year { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .pub-year-title { font-family: var(--font-mono); font-size: 1.3rem; font-weight: 500; color: var(--green); border-bottom: 2px solid var(--green); padding-bottom: .4rem; margin: 2.2rem 0 1rem; }
 .pub-list { list-style: none; margin: 0; padding: 0; }

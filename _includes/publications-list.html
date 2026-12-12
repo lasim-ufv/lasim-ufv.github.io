@@ -1,23 +1,55 @@
-{%- comment -%} Lista de publicações a partir de _data/publications.yml, agrupada por ano, com busca. {%- endcomment -%}
+{%- comment -%}
+  Lista de publicações a partir de _data/publications.yml, em duas seções:
+    1. Publicações do LaSIM: ano >= lasim_founded (definido no _config.yml)
+    2. Antes do LaSIM: trabalhos anteriores da coordenação
+  Para forçar um artigo numa seção, use no publications.yml:  lasim: true  ou  lasim: false
+  Cada seção é agrupada por ano (mais recente primeiro), numerada e pesquisável.
+{%- endcomment -%}
 {%- assign t = site.data.i18n[page.lang] -%}
+{%- assign founded = site.lasim_founded | default: 2026 -%}
 {%- assign pubs = site.data.publications -%}
-{%- assign groups = pubs | group_by: "year" | sort: "name" | reverse -%}
-{%- assign n = pubs.size -%}
+
+{%- comment -%} separa as entradas nas duas seções {%- endcomment -%}
+{%- assign lasim_pubs = "" | split: "" -%}
+{%- assign prior_pubs = "" | split: "" -%}
+{%- for p in pubs -%}
+  {%- assign is_lasim = false -%}
+  {%- if p.lasim == true -%}{%- assign is_lasim = true -%}
+  {%- elsif p.lasim == false -%}{%- assign is_lasim = false -%}
+  {%- elsif p.year >= founded -%}{%- assign is_lasim = true -%}
+  {%- endif -%}
+  {%- if is_lasim -%}{%- assign lasim_pubs = lasim_pubs | push: p -%}{%- else -%}{%- assign prior_pubs = prior_pubs | push: p -%}{%- endif -%}
+{%- endfor -%}
+
 <div class="pub-tools">
   <label class="visually-hidden" for="pub-search">{{ t.publications.search }}</label>
   <input class="pub-search" id="pub-search" type="search" placeholder="{{ t.publications.search }}" autocomplete="off" data-pub-search>
-  <span class="pub-count"><span data-pub-count>{{ n }}</span> {{ t.publications.total }}</span>
-</div>
-<div class="pub-years" data-pub-years>
-  {%- for g in groups %}
-  <a href="#y{{ g.name }}">{{ g.name }}</a>
-  {%- endfor %}
+  <span class="pub-count"><span data-pub-count>{{ pubs.size }}</span> {{ t.publications.total }}</span>
 </div>
 
-<div class="publications" data-pubs>
+{%- assign sections = "lasim,prior" | split: "," -%}
+{%- for sec in sections %}
+{%- if sec == "lasim" -%}
+  {%- assign list = lasim_pubs -%}{%- assign heading = t.publications.lasim_heading -%}{%- assign note = t.publications.lasim_note -%}{%- assign px = "y" -%}
+{%- else -%}
+  {%- assign list = prior_pubs -%}{%- assign heading = t.publications.prior_heading -%}{%- assign note = t.publications.prior_note -%}{%- assign px = "p" -%}
+{%- endif -%}
+{%- if list.size > 0 %}
+<section class="pub-section pub-section--{{ sec }}" id="{{ sec }}" data-pub-section>
+  <div class="pub-section-head">
+    <h2 class="pub-section-title">{{ heading }} <span class="pub-section-count">{{ list.size }}</span></h2>
+    {%- if note %}<p class="pub-section-note">{{ note | replace: "%YEAR%", founded }}</p>{% endif %}
+  </div>
+  {%- assign groups = list | group_by: "year" | sort: "name" | reverse -%}
+  {%- assign n = list.size -%}
+  <div class="pub-years" data-pub-years>
+    {%- for g in groups %}
+    <a href="#{{ px }}{{ g.name }}">{{ g.name }}</a>
+    {%- endfor %}
+  </div>
   {%- for g in groups %}
-  <section class="pub-year" id="y{{ g.name }}" data-pub-year>
-    <h2 class="pub-year-title">{{ g.name }}</h2>
+  <div class="pub-year" id="{{ px }}{{ g.name }}" data-pub-year>
+    <h3 class="pub-year-title">{{ g.name }}</h3>
     <ol class="pub-list">
       {%- for p in g.items %}
       {%- assign authors = p.authors -%}
@@ -46,7 +78,9 @@
       {%- assign n = n | minus: 1 -%}
       {%- endfor %}
     </ol>
-  </section>
+  </div>
   {%- endfor %}
-</div>
+</section>
+{%- endif %}
+{%- endfor %}
 <p class="empty" hidden data-pub-empty>{{ t.publications.no_results }}</p>

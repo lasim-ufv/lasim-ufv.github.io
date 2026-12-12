@@ -261,7 +261,8 @@
     var years = document.querySelectorAll("[data-pub-year]");
     var count = document.querySelector("[data-pub-count]");
     var empty = document.querySelector("[data-pub-empty]");
-    var yearNav = document.querySelector("[data-pub-years]");
+    var yearNavs = document.querySelectorAll("[data-pub-years]");
+    var sections = document.querySelectorAll("[data-pub-section]");
     var norm = function (s) {
       return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
     };
@@ -279,7 +280,10 @@
       });
       if (count) count.textContent = visible;
       if (empty) empty.hidden = visible !== 0;
-      if (yearNav) yearNav.hidden = terms.length > 0;
+      Array.prototype.forEach.call(yearNavs, function (nav) { nav.hidden = terms.length > 0; });
+      Array.prototype.forEach.call(sections, function (sec) {
+        sec.hidden = !sec.querySelector("[data-pub]:not([hidden])");
+      });
     });
   }
 })();
