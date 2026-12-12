@@ -76,6 +76,87 @@
     });
   });
 
+  /* ---- Fundo animado da página inicial: moléculas em "vibração térmica" ----
+     Para deixar mais (ou menos) visível, ajuste os valores de MOL abaixo.      */
+  var MOL = {
+    density: 1 / 11000,   // moléculas por px² (quanto maior, mais moléculas)
+    max: 70,              // limite de moléculas
+    bond: 0.16,           // opacidade das ligações
+    center: 0.26,         // opacidade do átomo central
+    side: 0.12,           // opacidade dos átomos das pontas
+    lime: 0.55,           // opacidade dos átomos em verde-limão
+    limeEvery: 7,         // 1 a cada N moléculas tem o átomo central em limão
+    speed: 0.15           // velocidade de deriva
+  };
+  var canvas = document.querySelector("[data-molecules]");
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext("2d");
+    var mols = [], W = 0, H = 0, running = false, visible = true, rafId = null;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var rand = function (a, b) { return a + Math.random() * (b - a); };
+    var GREEN = "6, 44, 36", LIMEC = "158, 240, 26";
+
+    function makeMols() {
+      var n = Math.min(MOL.max, Math.round(W * H * MOL.density));
+      mols = [];
+      for (var i = 0; i < n; i++) {
+        mols.push({ x: rand(0, W), y: rand(0, H), a: rand(0, 6.283), va: rand(-.004, .004),
+          vx: rand(-MOL.speed, MOL.speed), vy: rand(-MOL.speed, MOL.speed), ph: rand(0, 6.283),
+          s: rand(.85, 1.25), lime: i % MOL.limeEvery === 0 });
+      }
+    }
+    function resize() {
+      var r = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = Math.round(W * r); canvas.height = Math.round(H * r);
+      ctx.setTransform(r, 0, 0, r, 0, 0);
+      makeMols();
+    }
+    function draw(t, move) {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < mols.length; i++) {
+        var o = mols[i];
+        if (move) {
+          o.vx += rand(-.012, .012); o.vy += rand(-.012, .012);
+          var sp = Math.hypot(o.vx, o.vy);
+          if (sp > MOL.speed * 1.6) { o.vx *= .9; o.vy *= .9; }
+          o.x += o.vx; o.y += o.vy; o.va += rand(-.0006, .0006); o.va *= .995; o.a += o.va;
+          if (o.x < -20) o.x = W + 20; if (o.x > W + 20) o.x = -20;
+          if (o.y < -20) o.y = H + 20; if (o.y > H + 20) o.y = -20;
+        }
+        var stretch = 1 + .1 * Math.sin(t / 110 + o.ph), bend = .1 * Math.sin(t / 170 + o.ph);
+        var len = 15 * o.s * stretch, half = .91 + bend;
+        var x1 = o.x + len * Math.cos(o.a - half), y1 = o.y + len * Math.sin(o.a - half);
+        var x2 = o.x + len * Math.cos(o.a + half), y2 = o.y + len * Math.sin(o.a + half);
+        ctx.strokeStyle = "rgba(" + GREEN + "," + MOL.bond + ")"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(o.x, o.y); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.fillStyle = "rgba(" + GREEN + "," + MOL.side + ")";
+        ctx.beginPath(); ctx.arc(x1, y1, 3.8 * o.s, 0, 6.283); ctx.fill();
+        ctx.beginPath(); ctx.arc(x2, y2, 3.8 * o.s, 0, 6.283); ctx.fill();
+        ctx.fillStyle = o.lime ? "rgba(" + LIMEC + "," + MOL.lime + ")" : "rgba(" + GREEN + "," + MOL.center + ")";
+        ctx.beginPath(); ctx.arc(o.x, o.y, 6 * o.s, 0, 6.283); ctx.fill();
+      }
+    }
+    function frame(t) { draw(t, true); rafId = window.requestAnimationFrame(frame); }
+    function update() {
+      var should = !reduceMotion && visible && !document.hidden;
+      if (should && !running) { running = true; rafId = window.requestAnimationFrame(frame); }
+      else if (!should && running) { running = false; window.cancelAnimationFrame(rafId); }
+    }
+    resize();
+    draw(0, false);                       // quadro estático (também para quem prefere menos movimento)
+    var rt;
+    var onResize = function () { clearTimeout(rt); rt = setTimeout(function () { resize(); draw(0, false); }, 150); };
+    // a altura do destaque muda quando fontes e imagens terminam de carregar: acompanha o tamanho real
+    if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(canvas);
+    else window.addEventListener("resize", onResize);
+    document.addEventListener("visibilitychange", update);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; update(); }).observe(canvas);
+    }
+    update();
+  }
+
   /* ---- Carrossel de projetos -------------------------------------------- */
   Array.prototype.forEach.call(document.querySelectorAll("[data-carousel]"), function (root) {
     var track = root.querySelector("[data-track]");

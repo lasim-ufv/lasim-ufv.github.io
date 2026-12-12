@@ -4,7 +4,7 @@ layout: default
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- if page.lang == "pt" -%}{%- assign lp = "/pt" -%}{%- assign site_name = site.title_full -%}{%- else -%}{%- assign lp = "" -%}{%- assign site_name = site.title_full_en -%}{%- endif -%}
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"><canvas class="hero-canvas" data-molecules></canvas></div>
   <div class="container hero-inner">
     <div class="hero-text">
       <p class="hero-kicker">{{ site.title }} · {{ site_name }}</p>
