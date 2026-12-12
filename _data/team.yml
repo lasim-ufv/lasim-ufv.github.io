@@ -19,13 +19,13 @@
       role_pt: Líder do grupo
       photo: assets/img/team/mdpoleto.jpg
       email: mdpoleto@ufv.br
-      bio_en: Replace this text with a short biography of the group leader – training, research interests and main achievements.
+      bio_en: Dr. Polêto is a computational biochemist, with a B.Sc. from the Federal University of Viçosa (UFV) and a Ph.D. from the Federal University of Rio Grande do Sul (UFRGS). He was a Postdoctoral Associate at Virginia Tech from 2020 to 2024, working at the Lemkul Lab. Marcelo joined both the Departament of Biochemistry and Molecular Biology (DBB) at UFV and the Institute of Artificial and Computational Inteligence (IDATA) in in 2026.
       bio_pt: Substitua este texto por uma breve biografia da coordenação – formação, interesses de pesquisa e principais conquistas.
       links:
-        lattes: http://lattes.cnpq.br/
-        orcid: https://orcid.org/
-        scholar: https://scholar.google.com/
-        github: https://github.com/
+        lattes: https://busca-cv-lattes.cnpq.br/curriculo/7168113002462669
+        orcid: https://orcid.org/0000-0001-9210-690X
+        scholar: https://scholar.google.com.br/citations?user=sDHrqK4AAAAJ&hl
+        github: https://github.com/mdpoleto
 
 #- id: postdocs
 #  title_en: Postdoctoral Researchers
