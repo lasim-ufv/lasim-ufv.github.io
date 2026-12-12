@@ -9,8 +9,10 @@ subtitle: Quem somos e o que move nossa pesquisa
 <div class="split">
   <div>
     <h2>Nossa missão</h2>
-    <p>Usamos e desenvolvemos métodos que vão da química quântica à dinâmica molecular clássica e ao aprendizado de máquina para responder a questões fundamentais e apoiar o desenvolvimento de novas moléculas, fármacos e materiais.</p>
-    <p>O grupo forma estudantes em todos os níveis e colabora com grupos experimentais e teóricos no Brasil e no exterior.</p>
+    <p>Usamos e desenvolvemos métodos que vão da química quântica à dinâmica molecular clássica e a métodos de amostragem avançada para responder a questões fundamentais e apoiar o desenho de enzimas e catalisadores.</p>
+    <h2 style="margin-top: 1.5em">Nossos valores</h2>
+    <p>Acreditamos que a boa ciência é feita por pessoas diversas. O LaSIM tem o compromisso de ser um espaço acolhedor e seguro para todas as pessoas, e especialmente para integrantes de comunidades historicamente marginalizadas, independentemente de gênero, crença, orientação sexual ou identidade de gênero.</p>
+    <p>Também acreditamos em uma ciência aberta e colaborativa: compartilhamos nossos códigos, dados e protocolos, e trabalhamos junto com grupos experimentais e computacionais para enfrentar problemas que nenhum laboratório resolve sozinho.</p>
   </div>
   <img class="mascot-img" src="{{ '/assets/img/mascot.webp' | relative_url }}" alt="Mascote do LaSIM">
 </div>

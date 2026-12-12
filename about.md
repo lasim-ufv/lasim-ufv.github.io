@@ -10,9 +10,9 @@ subtitle: Who we are and what drives our research
   <div>
     <h2>Our mission</h2>
     <p>We use and develop methods ranging from quantum chemistry to classical molecular dynamics and enhanced sampling methods to answer fundamental questions and to support the design of enzymes and catalysts.</p>
-    <p>Our group trains students at all levels and collaborates with experimental and theoretical groups in Brazil and abroad.</p>
-    <h2>Our values</h2>
-    <p>We use and develop methods ranging from quantum chemistry to classical molecular dynamics and enhanced sampling methods to answer fundamental questions and to support the design of enzymes and catalysts.</p>
+    <h2 style="margin-top: 1.5em">Our values</h2>
+    <p>We believe that good science is made by diverse people. LaSIM is committed to being a welcoming and safe space for everyone, and especially for members of historically marginalized communities, regardless of gender, beliefs, sexual orientation or gender identity.</p>
+    <p>We also believe in open and collaborative science: we share our code, data and protocols, and we work alongside experimental and computational groups to tackle problems that no single lab can solve alone.</p>
   </div>
   <img class="mascot-img" src="{{ '/assets/img/mascot.webp' | relative_url }}" alt="LaSIM mascot">
 </div>
