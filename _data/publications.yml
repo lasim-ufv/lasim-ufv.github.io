@@ -1,53 +1,271 @@
-# Publicações do grupo. A página Publications agrupa por ano (mais recente primeiro)
-# e numera automaticamente. A ordem dentro de cada ano é a ordem deste arquivo.
-#
-# Campos:
-#   year, authors, title, journal        (obrigatórios)
-#   volume, issue, pages                 (opcionais)
-#   doi        só o código, sem "https://doi.org/"  (ex.: 10.1021/acs.jctc.0c00000)
-#   url        link alternativo, se não houver DOI
-#   pdf        arquivo em assets/files/papers/ (só se a licença permitir)
-#   preprint, code, data   links extras (opcionais)
-#   image      figura/TOC (opcional), ex.: /assets/img/papers/2026-silva.png
-#   featured: true   destaca o artigo
-#
-# Os nomes listados em "lab_authors" no _config.yml aparecem em negrito.
-#
-# ATENÇÃO: as entradas abaixo são EXEMPLOS FICTÍCIOS – substitua pelas publicações reais.
+# Publicações do LaSIM / Marcelo D. Polêto.
+# Gerado a partir do perfil do Google Scholar e conferido no Crossref (DOI, autores, revista, volume e páginas).
+# Ordem dentro de cada ano = ordem deste arquivo. Para destacar um artigo, acrescente: featured: true
+# Campos opcionais: pdf, preprint, code, data, image (veja o README).
 
 - year: 2026
-  authors: "Souza, J. P.; Oliveira, A. B.; Silva, M. A."
-  title: "[Example] Machine-learned interatomic potentials for heterogeneous catalysis"
-  journal: "Journal Name"
-  volume: "00"
-  pages: "000–000"
-  featured: true
-
-- year: 2026
-  authors: "Ferreira, C. M.; Silva, M. A."
-  title: "[Example] Lipid–protein interactions from long-timescale molecular dynamics"
-  journal: "Journal Name"
-  volume: "00"
-  pages: "000–000"
+  authors: "Laura I. Gil Pineda, Marcelo D. Polêto, Haley M. Michel, Ashley M. Goodberlet, Justin A. Lemkul"
+  title: "Comparing Enhanced Sampling Methods in Exploring the Conformational Space of β-Catenin<sub>17–48</sub>"
+  journal: "The Journal of Physical Chemistry B"
+  volume: "130"
+  issue: "29"
+  pages: "7323–7333"
+  doi: "10.1021/acs.jpcb.6c02031"
 
 - year: 2025
-  authors: "Oliveira, A. B.; Almeida, L. R.; Collaborator, X.; Silva, M. A."
-  title: "[Example] Enhanced-sampling free-energy landscapes of conformational transitions"
-  journal: "Journal Name"
-  volume: "00"
-  issue: "0"
-  pages: "000–000"
+  authors: "Haley Michel, Marcelo D. Polêto, Justin Lemkul"
+  title: "Running Gaussian-accelerated Molecular Dynamics Simulations in NAMD [Article v1.0]"
+  journal: "Living Journal of Computational Molecular Science"
+  volume: "6"
+  issue: "1"
+  pages: "3815"
+  doi: "10.33011/livecoms.6.1.3815"
+
+- year: 2025
+  authors: "João Victor B. de Moraes, Marcelo D. Polêto, Raissa B. de Castro, Gustavo C. Bressan, Raphael de S Vasconcellos, Jean Sévigny, Juliana R. Fietto"
+  title: "Structural Modeling of NTPDase-Substrate Complexes Preserving Catalytic Experimental Features"
+  journal: "ACS Omega"
+  volume: "10"
+  issue: "38"
+  pages: "43891–43902"
+  doi: "10.1021/acsomega.5c04628"
+
+- year: 2025
+  authors: "Renan A. Gomes, Marcelo D. Polêto, Hugo Verli, Vitor M. Almeida, Sandro R. Marana, Andreas Bender, Bruna F. Godoi, Vinícius T. L. Rodrigues, Flavio da S. Emery, Gustavo H. G. Trossini"
+  title: "Fragment Screening Reveals Novel Scaffolds against Sirtuin-2-Related Protein 1 from <i>Trypanosoma brucei</i>"
+  journal: "ACS Omega"
+  volume: "10"
+  issue: "4"
+  pages: "3808–3819"
+  doi: "10.1021/acsomega.4c09231"
+
+- year: 2025
+  authors: "Marcelo D. Polêto, Justin A. Lemkul"
+  title: "Structural and Electronic Properties of Poly(ethylene terephthalate) (PET) from Polarizable Molecular Dynamics Simulations"
+  journal: "Macromolecules"
+  volume: "58"
+  issue: "1"
+  pages: "403–414"
+  doi: "10.1021/acs.macromol.4c02109"
+
+- year: 2025
+  authors: "Marcelo D. Polêto, Gabriel Monteiro da Silva, Brenda M. Rubenstein, Justin A. Lemkul"
+  title: "Weighted Ensemble Simulations With the Drude Polarizable Model"
+  journal: "Journal of Computational Chemistry"
+  volume: "46"
+  issue: "30"
+  pages: "e70264"
+  doi: "10.1002/jcc.70264"
 
 - year: 2024
-  authors: "Martins, R. G.; Silva, M. A."
-  title: "[Example] Solvent effects on reaction barriers: a QM/MM perspective"
-  journal: "Journal Name"
-  volume: "00"
-  pages: "000–000"
+  authors: "Marcelo D. Polêto, Kylie D. Allen, Justin A. Lemkul"
+  title: "Structural Dynamics of the Methyl-Coenzyme M Reductase Active Site Are Influenced by Coenzyme F<sub>430</sub> Modifications"
+  journal: "Biochemistry"
+  volume: "63"
+  issue: "14"
+  pages: "1783–1794"
+  doi: "10.1021/acs.biochem.4c00168"
+
+- year: 2024
+  authors: "Isadora Cunha Ribeiro, João Victor Badaró de Moraes, Christiane Mariotini-Moura, Marcelo D. Polêto, Nancy da Rocha Torres Pavione, Raissa Barbosa de Castro, Izabel Luzia Miranda, Suélen Karine Sartori, Kryssia Lohayne Santos Alves, Gustavo Costa Bressan, Raphael de Souza Vasconcellos, José Roberto Meyer-Fernandes, Gaspar Diaz-Muñoz, Juliana Lopes Rangel Fietto"
+  title: "Synthesis of new non-natural l-glycosidic flavonoid derivatives and their evaluation as inhibitors of Trypanosoma cruzi ecto-nucleoside triphosphate diphosphohydrolase 1 (TcNTPDase1)"
+  journal: "Purinergic Signalling"
+  volume: "20"
+  issue: "4"
+  pages: "399–419"
+  doi: "10.1007/s11302-023-09974-7"
 
 - year: 2023
-  authors: "Pereira, J. C.; Martins, R. G.; Silva, M. A."
-  title: "[Example] Adsorption of small molecules in porous materials from first principles"
-  journal: "Journal Name"
-  volume: "00"
-  pages: "000–000"
+  authors: "Marcelo D. Polêto, Justin A. Lemkul"
+  title: "Differences in Conformational Sampling and Intrinsic Electric Fields Drive Ion Binding in Telomeric and TERRA G-Quadruplexes"
+  journal: "Journal of Chemical Information and Modeling"
+  volume: "63"
+  issue: "21"
+  pages: "6851–6862"
+  doi: "10.1021/acs.jcim.3c01305"
+
+- year: 2023
+  authors: "Érica Cardoso Valente, Marcelo D. Polêto, Thomás Valente de Oliveira, Lucas de Souza Soares, Jane Sélia dos Reis Coimbra, Ana Paula Guimarães, Eduardo Basílio de Oliveira"
+  title: "Effects of the Cations Li+, Na+, K+, Mg2+, or Ca2+ on Physicochemical Properties of Xanthan Gum in Aqueous Medium – A view from Computational Molecular Dynamics Calculations"
+  journal: "Food Biophysics"
+  volume: "18"
+  issue: "1"
+  pages: "32–47"
+  doi: "10.1007/s11483-022-09773-4"
+
+- year: 2022
+  authors: "Marcelo D. Polêto, Justin A. Lemkul"
+  title: "TUPÃ: Electric field analyses for molecular simulations"
+  journal: "Journal of Computational Chemistry"
+  volume: "43"
+  issue: "16"
+  pages: "1113–1119"
+  doi: "10.1002/jcc.26873"
+
+- year: 2022
+  authors: "Thomás Valente De Oliveira, Marcelo D. Polêto, Samuel Vieira Barbosa, Jane Sélia dos Reis Coimbra, Eduardo Basílio De Oliveira"
+  title: "Impacts of Ca2+ cation and temperature on bovine α-lactalbumin secondary structures and foamability – Insights from computational molecular dynamics"
+  journal: "Food Chemistry"
+  volume: "367"
+  pages: "130733"
+  doi: "10.1016/j.foodchem.2021.130733"
+
+- year: 2022
+  authors: "Marcelo D. Polêto, Justin A. Lemkul"
+  title: "Integration of experimental data and use of automated fitting methods in developing protein force fields"
+  journal: "Communications Chemistry"
+  volume: "5"
+  issue: "1"
+  pages: "38"
+  doi: "10.1038/s42004-022-00653-z"
+
+- year: 2022
+  authors: "Elizabeth Bárbara Epalanga Pires, Marcelo D. Polêto, Pedro Marcus Pereira Vidigal, Matheus Italo Bomfim Aragão, Tarley Araújo Barros, Rafael Locatelli Salgado, Valéria Monteze Guimarães, Monique Renon Eller"
+  title: "Sequence diversity and catalytic properties of phytases"
+  journal: "Research, Society and Development"
+  volume: "11"
+  issue: "10"
+  pages: "e427111032765"
+  doi: "10.33448/rsd-v11i10.32765"
+
+- year: 2021
+  authors: "Walmir da Silva, Nancy da Rocha Torres, Joice de Melo Agripino, Victor Hugo Ferraz da Silva, Anna Cláudia Alves de Souza, Isadora Cunha Ribeiro, Tatiana Aparecida de Oliveira, Luciana Angelo de Souza, Lethicia Kelly Ramos Andrade, João Victor Badaró de Moraes, Marcel Arruda Diogo, Raíssa Barbosa de Castro, Marcelo D. Polêto, Luis Carlos Crocco Afonso, Juliana Lopes Rangel Fietto"
+  title: "ENTPDases from Pathogenic Trypanosomatids and Purinergic Signaling: Shedding Light towards Biotechnological Applications"
+  journal: "Current Topics in Medicinal Chemistry"
+  volume: "21"
+  issue: "3"
+  pages: "213–226"
+  doi: "10.2174/1568026620666201005125146"
+
+- year: 2021
+  authors: "Pablo R. Arantes, Marcelo D. Polêto, Conrado Pedebos, Rodrigo Ligabue-Braun"
+  title: "Making it Rain: Cloud-Based Molecular Simulations for Everyone"
+  journal: "Journal of Chemical Information and Modeling"
+  volume: "61"
+  issue: "10"
+  pages: "4852–4856"
+  doi: "10.1021/acs.jcim.1c00998"
+
+- year: 2021
+  authors: "Thomás Valente De Oliveira, Ana Paula Guimarães, Gustavo Costa Bressan, Elaine Rose Maia, Jane Sélia dos Reis Coimbra, Marcelo D. Polêto, Eduardo Basílio De Oliveira"
+  title: "Structural and molecular bases of angiotensin-converting enzyme inhibition by bovine casein-derived peptides: an <i>in silico</i> molecular dynamics approach"
+  journal: "Journal of Biomolecular Structure and Dynamics"
+  volume: "39"
+  issue: "4"
+  pages: "1386–1403"
+  doi: "10.1080/07391102.2020.1730243"
+
+- year: 2020
+  authors: "Marcelo D. Polêto, Bruno I Grisci, Marcio Dorn, Hugo Verli"
+  title: "<i>ConfID</i>: an analytical method for conformational characterization of small molecules using molecular dynamics trajectories"
+  journal: "Bioinformatics"
+  volume: "36"
+  issue: "11"
+  pages: "3576–3577"
+  doi: "10.1093/bioinformatics/btaa130"
+
+- year: 2020
+  authors: "Victor H. Rusu, Denys E. S. Santos, Marcelo D. Polêto, Marcelo M. Galheigo, Antônio T. A. Gomes, Hugo Verli, Thereza A. Soares, Roberto D. Lins"
+  title: "Rotational Profiler: A Fast, Automated, and Interactive Server to Derive Torsional Dihedral Potentials for Classical Molecular Simulations"
+  journal: "Journal of Chemical Information and Modeling"
+  volume: "60"
+  issue: "12"
+  pages: "5923–5927"
+  doi: "10.1021/acs.jcim.0c01168"
+
+- year: 2020
+  authors: "Thomás Valente De Oliveira, Marcelo D. Polêto, Mara Rose De Oliveira, Thaís Jordânia Silva, Edvaldo Barros, Valéria Monteze Guimarães, Maria Cristina Baracat-Pereira, Monique Renon Eller, Jane Sélia dos Reis Coimbra, Eduardo Basílio De Oliveira"
+  title: "Casein-Derived Peptides with Antihypertensive Potential: Production, Identification and Assessment of Complex Formation with Angiotensin I-Converting Enzyme (ACE) through Molecular Docking Studies"
+  journal: "Food Biophysics"
+  volume: "15"
+  issue: "2"
+  pages: "162–172"
+  doi: "10.1007/s11483-019-09616-9"
+
+- year: 2020
+  authors: "Pablo R. Arantes, Conrado Pedebos, Marcelo D. Polêto, Laércio Pol-Fachin, Hugo Verli"
+  title: "The Lazy Life of Lipid-Linked Oligosaccharides in All Life Domains"
+  journal: "Journal of Chemical Information and Modeling"
+  volume: "60"
+  issue: "2"
+  pages: "631–643"
+  doi: "10.1021/acs.jcim.9b00904"
+
+- year: 2019
+  authors: "Pablo R. Arantes, Marcelo D. Polêto, Elisa B. O. John, Conrado Pedebos, Bruno I. Grisci, Marcio Dorn, Hugo Verli"
+  title: "Development of GROMOS-Compatible Parameter Set for Simulations of Chalcones and Flavonoids"
+  journal: "The Journal of Physical Chemistry B"
+  volume: "123"
+  issue: "5"
+  pages: "994–1008"
+  doi: "10.1021/acs.jpcb.8b10139"
+
+- year: 2019
+  authors: "André S. de Oliveira, Poliana A. R. Gazolla, Ana Flávia C. da S. Oliveira, Wagner L. Pereira, Lívia C. de S. Viol, Angélica F. da S. Maia, Edjon G. Santos, Ítalo E. P. da Silva, Tiago A. de Oliveira Mendes, Adalberto M. da Silva, Roberto S. Dias, Cynthia C. da Silva, Marcelo D. Polêto, Róbson R. Teixeira, Sergio O. de Paula"
+  title: "Discovery of novel West Nile Virus protease inhibitor based on isobenzonafuranone and triazolic derivatives of eugenol and indan-1,3-dione scaffolds"
+  journal: "PLOS ONE"
+  volume: "14"
+  issue: "9"
+  pages: "e0223017"
+  doi: "10.1371/journal.pone.0223017"
+
+- year: 2019
+  authors: "Marcelo D. Polêto, Maura P. Alves, Rodrigo Ligabue-Braun, Monique R. Eller, Antonio Fernandes De carvalho"
+  title: "Role of structural ions on the dynamics of the Pseudomonas fluorescens 07A metalloprotease"
+  journal: "Food Chemistry"
+  volume: "286"
+  pages: "309–315"
+  doi: "10.1016/j.foodchem.2019.01.204"
+
+- year: 2018
+  authors: "Roberta Tesch, Christian Becker, Matthias Philipp Müller, Michael Edmund Beck, Lena Quambusch, Matthäus Getlik, Jonas Lategahn, Niklas Uhlenbrock, Fanny Nascimento Costa, Marcelo D. Polêto, Pedro de Sena Murteira Pinheiro, Daniel Alencar Rodrigues, Carlos Mauricio R. Sant'Anna, Fabio Furlan Ferreira, Hugo Verli, Carlos Alberto Manssour Fraga, Daniel Rauh"
+  title: "An Unusual Intramolecular Halogen Bond Guides Conformational Selection"
+  journal: "Angewandte Chemie International Edition"
+  volume: "57"
+  issue: "31"
+  pages: "9970–9975"
+  doi: "10.1002/anie.201804917"
+
+- year: 2018
+  authors: "Marcelo D. Polêto, Victor H. Rusu, Bruno I. Grisci, Marcio Dorn, Roberto D. Lins, Hugo Verli"
+  title: "Aromatic Rings Commonly Used in Medicinal Chemistry: Force Fields Comparison and Interactions With Water Toward the Design of New Chemical Entities"
+  journal: "Frontiers in Pharmacology"
+  volume: "9"
+  pages: "395"
+  doi: "10.3389/fphar.2018.00395"
+
+- year: 2018
+  authors: "Nina M Fischer, Marcelo D. Polêto, Jakob Steuer, David van der Spoel"
+  title: "Influence of Na+ and Mg2+ ions on RNA structures studied with molecular dynamics simulations"
+  journal: "Nucleic Acids Research"
+  volume: "46"
+  issue: "10"
+  pages: "4872–4882"
+  doi: "10.1093/nar/gky221"
+
+- year: 2016
+  authors: "Rayane Nunes Lima, Muhammad Faheem, João Alexandre Ribeiro Gonçalves Barbosa, Marcelo D. Polêto, Hugo Verli, Fernando Lucas Melo, Renato Oliveira Resende"
+  title: "Homology modeling and molecular dynamics provide structural insights into tospovirus nucleoprotein"
+  journal: "BMC Bioinformatics"
+  volume: "17"
+  issue: "S18"
+  pages: "489"
+  doi: "10.1186/s12859-016-1339-4"
+
+- year: 2016
+  authors: "Flávio Figueira, Andreia S. F. Farinha, Paulino V. Muteto, Marcelo D. Polêto, Hugo Verli, M. Teresa S. R. Gomes, Augusto C. Tomé, José A. S. Cavaleiro, João P. C. Tomé"
+  title: "[28]Hexaphyrin derivatives for anion recognition in organic and aqueous media"
+  journal: "Chemical Communications"
+  volume: "52"
+  issue: "10"
+  pages: "2181–2184"
+  doi: "10.1039/c5cc08128a"
+
+- year: 2015
+  authors: "Raoni Pais Siqueira, Éverton de Almeida Alves Barbosa, Marcelo D. Polêto, Germanna Lima Righetto, Thiago Vargas Seraphim, Rafael Locatelli Salgado, Joana Gasperazzo Ferreira, Marcus Vinícius de Andrade Barros, Leandro Licursi de Oliveira, Angelo Brunelli Albertoni Laranjeira, Márcia Rogéria Almeida, Abelardo Silva Júnior, Juliana Lopes Rangel Fietto, Jörg Kobarg, Eduardo Basílio de Oliveira, Robson Ricardo Teixeira, Júlio César Borges, Jose Andrés Yunes, Gustavo Costa Bressan"
+  title: "Potential Antileukemia Effect and Structural Analyses of SRPK Inhibition by N-(2-(Piperidin-1-yl)-5-(Trifluoromethyl)Phenyl)Isonicotinamide (SRPIN340)"
+  journal: "PLOS ONE"
+  volume: "10"
+  issue: "8"
+  pages: "e0134882"
+  doi: "10.1371/journal.pone.0134882"

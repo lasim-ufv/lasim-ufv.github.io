@@ -45,6 +45,7 @@ social:
 # Escreva exatamente como aparecem no campo "authors" de _data/publications.yml
 lab_authors:
   - "Polêto, M. D."
+  - "Marcelo D. Polêto"
 
 # Idiomas. O inglês é o principal; o português fica em /pt/
 languages: ["en", "pt"]
