@@ -11,7 +11,7 @@ permalink: /research/materials-interfaces/
 Plastics and industrial residues behave very differently from the molecules in solution that most simulations describe. We build atomistic models of environmental waste residues, such as polymers and persistent pollutants, to understand their structure and how they interact with water, surfaces and enzymes at solid–liquid interfaces.
 
 <figure>
-  <img src="{{ '/assets/img/research/materials-interfaces.svg' | relative_url }}" alt="Illustration: Materials & Interfaces">
+  <img src="{{ '/assets/img/research/materials-interfaces.png' | relative_url }}" alt="Illustration: Materials & Interfaces">
 </figure>
 
 ## Related publications
