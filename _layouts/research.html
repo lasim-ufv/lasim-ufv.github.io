@@ -5,7 +5,7 @@ layout: default
 {%- if page.lang == "pt" -%}{%- assign lp = "/pt" -%}{%- else -%}{%- assign lp = "" -%}{%- endif -%}
 {%- assign line = site.data.research | where: "slug", page.line | first -%}
 {%- if page.lang == "pt" -%}{%- assign line_title = line.title_pt -%}{%- assign line_summary = line.summary_pt -%}{%- else -%}{%- assign line_title = line.title_en -%}{%- assign line_summary = line.summary_en -%}{%- endif -%}
-<section class="page-hero page-hero--image" style="--hero-img: url('{{ line.image | relative_url }}')">
+<section class="page-hero">
   <div class="container">
     <p class="kicker"><a href="{{ lp | append: '/research/' | relative_url }}">{{ t.nav.research }}</a></p>
     <h1 class="page-title">{{ page.title | default: line_title }}</h1>

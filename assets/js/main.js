@@ -77,65 +77,80 @@
   });
 
   /* ---- Fundo animado da página inicial: moléculas em "vibração térmica" ----
-     Para deixar mais (ou menos) visível, ajuste os valores de MOL abaixo.      */
+     Todas iguais: esfera verde no centro, duas esferas brancas nas pontas e ligações brancas.
+     Para deixar mais (ou menos) visível, ajuste os valores de MOL abaixo.            */
   var MOL = {
     density: 1 / 11000,   // moléculas por px² (quanto maior, mais moléculas)
     max: 70,              // limite de moléculas
-    bond: 0.16,           // opacidade das ligações
-    center: 0.26,         // opacidade do átomo central
-    side: 0.12,           // opacidade dos átomos das pontas
-    lime: 0.55,           // opacidade dos átomos em verde-limão
-    limeEvery: 7,         // 1 a cada N moléculas tem o átomo central em limão
+    opacity: 0.55,        // opacidade geral das moléculas (0 = invisível, 1 = total)
+    size: 1,              // tamanho (1 = padrão)
     speed: 0.15           // velocidade de deriva
   };
   var canvas = document.querySelector("[data-molecules]");
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext("2d");
-    var mols = [], W = 0, H = 0, running = false, visible = true, rafId = null;
+    var mols = [], W = 0, H = 0, running = false, visible = true, rafId = null, DPR = 1;
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var rand = function (a, b) { return a + Math.random() * (b - a); };
-    var GREEN = "6, 44, 36", LIMEC = "158, 240, 26";
+    var spriteGreen, spriteWhite;
 
+    // Esferas com brilho (desenhadas uma vez e reaproveitadas em todos os quadros)
+    function sphere(r, c0, c1, c2, stroke) {
+      var d = Math.ceil((r + 2) * 2 * DPR), cv = document.createElement("canvas");
+      cv.width = cv.height = d;
+      var g = cv.getContext("2d"), c = d / 2, R = r * DPR;
+      var grad = g.createRadialGradient(c - R * .35, c - R * .38, R * .1, c, c, R);
+      grad.addColorStop(0, c0); grad.addColorStop(.6, c1); grad.addColorStop(1, c2);
+      g.fillStyle = grad; g.beginPath(); g.arc(c, c, R, 0, 6.283); g.fill();
+      if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1.2 * DPR; g.stroke(); }
+      return { cv: cv, r: d / 2 / DPR };
+    }
+    function makeSprites() {
+      spriteGreen = sphere(6.5 * MOL.size, "#3C7A67", "#0B3D32", "#062C24");
+      spriteWhite = sphere(4.4 * MOL.size, "#FFFFFF", "#F6F8F7", "#D9E2DD", "rgba(6, 44, 36, .22)");
+    }
     function makeMols() {
       var n = Math.min(MOL.max, Math.round(W * H * MOL.density));
       mols = [];
       for (var i = 0; i < n; i++) {
         mols.push({ x: rand(0, W), y: rand(0, H), a: rand(0, 6.283), va: rand(-.004, .004),
-          vx: rand(-MOL.speed, MOL.speed), vy: rand(-MOL.speed, MOL.speed), ph: rand(0, 6.283),
-          s: rand(.85, 1.25), lime: i % MOL.limeEvery === 0 });
+          vx: rand(-MOL.speed, MOL.speed), vy: rand(-MOL.speed, MOL.speed), ph: rand(0, 6.283), s: rand(.85, 1.2) });
       }
     }
     function resize() {
-      var r = Math.min(window.devicePixelRatio || 1, 2);
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
       W = canvas.clientWidth; H = canvas.clientHeight;
-      canvas.width = Math.round(W * r); canvas.height = Math.round(H * r);
-      ctx.setTransform(r, 0, 0, r, 0, 0);
-      makeMols();
+      canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      makeSprites(); makeMols();
     }
+    function ball(sp, x, y, s) { var r = sp.r * s; ctx.drawImage(sp.cv, x - r, y - r, r * 2, r * 2); }
     function draw(t, move) {
       ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = MOL.opacity;
+      ctx.lineCap = "round";
       for (var i = 0; i < mols.length; i++) {
         var o = mols[i];
         if (move) {
           o.vx += rand(-.012, .012); o.vy += rand(-.012, .012);
-          var sp = Math.hypot(o.vx, o.vy);
-          if (sp > MOL.speed * 1.6) { o.vx *= .9; o.vy *= .9; }
+          if (Math.hypot(o.vx, o.vy) > MOL.speed * 1.6) { o.vx *= .9; o.vy *= .9; }
           o.x += o.vx; o.y += o.vy; o.va += rand(-.0006, .0006); o.va *= .995; o.a += o.va;
-          if (o.x < -20) o.x = W + 20; if (o.x > W + 20) o.x = -20;
-          if (o.y < -20) o.y = H + 20; if (o.y > H + 20) o.y = -20;
+          if (o.x < -25) o.x = W + 25; if (o.x > W + 25) o.x = -25;
+          if (o.y < -25) o.y = H + 25; if (o.y > H + 25) o.y = -25;
         }
+        var k = o.s * MOL.size;
         var stretch = 1 + .1 * Math.sin(t / 110 + o.ph), bend = .1 * Math.sin(t / 170 + o.ph);
-        var len = 15 * o.s * stretch, half = .91 + bend;
+        var len = 16 * k * stretch, half = .91 + bend;
         var x1 = o.x + len * Math.cos(o.a - half), y1 = o.y + len * Math.sin(o.a - half);
         var x2 = o.x + len * Math.cos(o.a + half), y2 = o.y + len * Math.sin(o.a + half);
-        ctx.strokeStyle = "rgba(" + GREEN + "," + MOL.bond + ")"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+        // ligação branca com contorno sutil (para aparecer sobre o fundo cinza claro)
+        ctx.strokeStyle = "rgba(6, 44, 36, .18)"; ctx.lineWidth = 5.2 * k;
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(o.x, o.y); ctx.lineTo(x2, y2); ctx.stroke();
-        ctx.fillStyle = "rgba(" + GREEN + "," + MOL.side + ")";
-        ctx.beginPath(); ctx.arc(x1, y1, 3.8 * o.s, 0, 6.283); ctx.fill();
-        ctx.beginPath(); ctx.arc(x2, y2, 3.8 * o.s, 0, 6.283); ctx.fill();
-        ctx.fillStyle = o.lime ? "rgba(" + LIMEC + "," + MOL.lime + ")" : "rgba(" + GREEN + "," + MOL.center + ")";
-        ctx.beginPath(); ctx.arc(o.x, o.y, 6 * o.s, 0, 6.283); ctx.fill();
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 3.2 * k;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(o.x, o.y); ctx.lineTo(x2, y2); ctx.stroke();
+        ball(spriteWhite, x1, y1, o.s); ball(spriteWhite, x2, y2, o.s); ball(spriteGreen, o.x, o.y, o.s);
       }
+      ctx.globalAlpha = 1;
     }
     function frame(t) { draw(t, true); rafId = window.requestAnimationFrame(frame); }
     function update() {
