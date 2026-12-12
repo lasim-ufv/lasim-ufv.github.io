@@ -52,10 +52,10 @@ a { color: var(--green); text-decoration: underline; text-decoration-color: var(
 a:hover { background: var(--lime); text-decoration-color: var(--green); }
 h1, h2, h3, h4 { font-family: var(--font-sans); font-weight: 700; line-height: 1.15; color: var(--green); margin: 0 0 .6em; letter-spacing: -.015em; }
 p { margin: 0 0 1em; }
-/* Marca-texto: a faixa verde-limão começa a 17% do topo, para que a sobra acima das letras
-   seja igual à sobra abaixo delas. Para descer a faixa, aumente os dois "17%"; para subir, diminua. */
+/* Marca-texto: a faixa verde-limão começa a 11% do topo, para que a sobra acima das letras
+   seja igual à sobra abaixo delas. Para descer a faixa, aumente os dois "11%"; para subir, diminua. */
 mark { color: var(--green); padding: 0 .12em; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone;
-  background: linear-gradient(to bottom, transparent 12%, var(--lime) 12%); }
+  background: linear-gradient(to bottom, transparent 11%, var(--lime) 11%); }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
 main:focus { outline: none; }
 .icon { width: 1.15em; height: 1.15em; flex: none; }
