@@ -18,7 +18,7 @@ description: >-
 #  • Domínio próprio (arquivo CNAME) -> url: "https://lasim.suauniversidade.br", baseurl: ""
 # ---------------------------------------------------------------------
 url: "https://lasim-ufv.github.io"
-baseurl: "/lasim_ufv"
+baseurl: ""
 
 # ---------------------------------------------------------------------
 #  Instituição, endereço e contato (aparecem no rodapé)
