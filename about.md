@@ -18,25 +18,6 @@ subtitle: Who we are and what drives our research
   <img class="mascot-img" src="{{ '/assets/img/mascot.webp' | relative_url }}" alt="LaSIM mascot">
 </div>
 
-<div class="feature-grid">
-  <div class="feature">
-    <h3>Theory &amp; methods</h3>
-    <p>New algorithms and models to make simulations more accurate and efficient.</p>
-  </div>
-  <div class="feature">
-    <h3>Applications</h3>
-    <p>Catalysis, biomolecules, materials and interfaces, in close dialogue with experiments.</p>
-  </div>
-  <div class="feature">
-    <h3>Open science</h3>
-    <p>We share codes, data and teaching material – see <a href="{{ '/resources/' | relative_url }}">Resources</a>.</p>
-  </div>
-  <div class="feature">
-    <h3>Training</h3>
-    <p>Undergraduate, MSc, PhD and postdoctoral researchers learn by doing cutting-edge science.</p>
-  </div>
-</div>
-
 ## Computational resources
 
 Our group makes use of the UFV HPC, located at the Viçosa Campus, and the SDumont HPC, located at the Computational Science National Lab (LNCC), at Petrópolis - Rio de Janeiro.
