@@ -1,8 +1,8 @@
 {%- if page.lang == "pt" -%}
-  {%- assign v1 = "Inclusivo LGBTQIA+" -%}{%- assign v2 = "Inclusivo trans" -%}{%- assign v3 = "Ciência aberta" -%}
+  {%- assign v1 = "Inclusivo LGBTQIA+" -%}{%- assign v2 = "Ciência aberta" -%}
   {%- assign credit = "Bandeira Progress Pride por Daniel Quasar, CC BY-NC-SA 4.0." -%}
 {%- else -%}
-  {%- assign v1 = "LGBTQIA+ inclusive" -%}{%- assign v2 = "Trans inclusive" -%}{%- assign v3 = "Open science" -%}
+  {%- assign v1 = "LGBTQIA+ inclusive" -%}{%- assign v2 = "Open science" -%}
   {%- assign credit = "Progress Pride flag by Daniel Quasar, CC BY-NC-SA 4.0." -%}
 {%- endif -%}
 <ul class="value-badges">
@@ -11,12 +11,8 @@
     {{ v1 }}
   </li>
   <li class="value-badge">
-    <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#5BCEFA"/><rect y="4" width="30" height="12" fill="#F5A9B8"/><rect y="8" width="30" height="4" fill="#FFF"/></svg>
-    {{ v2 }}
-  </li>
-  <li class="value-badge">
     <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#9EF01A"/><rect x="10" y="9" width="10" height="8" rx="1.5" fill="#062C24"/><path d="M15.5 7.5V5a3 3 0 0 1 6 0" fill="none" stroke="#062C24" stroke-width="1.8"/></svg>
-    {{ v3 }}
+    {{ v2 }}
   </li>
 </ul>
 <p class="value-credit">{{ credit }}</p>
