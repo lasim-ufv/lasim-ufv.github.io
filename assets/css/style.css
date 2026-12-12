@@ -55,7 +55,7 @@ p { margin: 0 0 1em; }
 /* Marca-texto: a faixa verde-limão começa a 17% do topo, para que a sobra acima das letras
    seja igual à sobra abaixo delas. Para descer a faixa, aumente os dois "17%"; para subir, diminua. */
 mark { color: var(--green); padding: 0 .12em; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone;
-  background: linear-gradient(to bottom, transparent 15%, var(--lime) 15%); }
+  background: linear-gradient(to bottom, transparent 10%, var(--lime) 10%); }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
 main:focus { outline: none; }
 .icon { width: 1.15em; height: 1.15em; flex: none; }
