@@ -13,6 +13,7 @@ subtitle: Who we are and what drives our research
     <h2 style="margin-top: 1.5em">Our values</h2>
     <p>We believe that good science is made by diverse people. LaSIM is committed to being a welcoming and safe space for everyone, and especially for members of historically marginalized communities, regardless of gender, beliefs, sexual orientation or gender identity.</p>
     <p>We also believe in open and collaborative science: we share our code, data and protocols, and we work alongside experimental and computational groups to tackle problems that no single lab can solve alone.</p>
+    {% include values-badges.html %}
   </div>
   <img class="mascot-img" src="{{ '/assets/img/mascot.webp' | relative_url }}" alt="LaSIM mascot">
 </div>

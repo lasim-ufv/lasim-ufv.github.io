@@ -493,3 +493,13 @@ a.card-link:hover { background: none; }
   .team-grid--featured .member-bio { display: block; }
   .resource-grid, .news-grid, .card-grid { grid-template-columns: 1fr; }
 }
+
+/* Selos de valores (página Sobre nós) */
+.value-badges { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.value-badge {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .8rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  font-family: var(--font-mono); font-size: .78rem; font-weight: 500; color: var(--green);
+}
+.value-badge svg { width: 27px; height: 18px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(6, 44, 36, .15); }
+.value-credit { font-family: var(--font-mono); font-size: .7rem; color: var(--text-muted); margin: .6rem 0 0; }

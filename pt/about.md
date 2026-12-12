@@ -13,6 +13,7 @@ subtitle: Quem somos e o que move nossa pesquisa
     <h2 style="margin-top: 1.5em">Nossos valores</h2>
     <p>Acreditamos que a boa ciência é feita por pessoas diversas. O LaSIM tem o compromisso de ser um espaço acolhedor e seguro para todas as pessoas, e especialmente para integrantes de comunidades historicamente marginalizadas, independentemente de gênero, crença, orientação sexual ou identidade de gênero.</p>
     <p>Também acreditamos em uma ciência aberta e colaborativa: compartilhamos nossos códigos, dados e protocolos, e trabalhamos junto com grupos experimentais e computacionais para enfrentar problemas que nenhum laboratório resolve sozinho.</p>
+    {% include values-badges.html %}
   </div>
   <img class="mascot-img" src="{{ '/assets/img/mascot.webp' | relative_url }}" alt="Mascote do LaSIM">
 </div>
