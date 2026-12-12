@@ -1,0 +1,103 @@
+# Equipe do LaSIM. Cada seção vira um bloco na página Team.
+#
+# Para adicionar alguém: copie um bloco "- name:" e preencha.
+#   photo: coloque a foto (quadrada, ~600x600 px, .jpg) em assets/img/team/ e informe o caminho.
+#          Sem foto, aparece um avatar provisório.
+#   links: deixe de fora os que não existirem.
+#   bio_en / bio_pt: opcionais (1–2 frases).
+#
+# Seções com "compact: true" (ex-membros) aparecem como lista simples, sem foto.
+# Seções com "featured: true" mostram cartões maiores (foto ao lado do texto).
+
+- id: pi
+  title_en: Group Leader
+  title_pt: Líder de Grupo
+  featured: true
+  members:
+    - name: Dr. Marcelo D. Polêto
+      role_en: Group Leader
+      role_pt: Líder do grupo
+      photo:
+      email: mdpoleto@ufv.br
+      bio_en: Replace this text with a short biography of the group leader – training, research interests and main achievements.
+      bio_pt: Substitua este texto por uma breve biografia da coordenação – formação, interesses de pesquisa e principais conquistas.
+      links:
+        lattes: http://lattes.cnpq.br/
+        orcid: https://orcid.org/
+        scholar: https://scholar.google.com/
+        github: https://github.com/
+
+#- id: postdocs
+#  title_en: Postdoctoral Researchers
+#  title_pt: Pós-doutorado
+#  members:
+#    - name: Dr. Ana B. Oliveira
+#      role_en: Postdoctoral Researcher
+#      role_pt: Pós-doutoranda
+#      email: ana@example.edu
+#      bio_en: Free-energy methods and enhanced sampling.
+#      bio_pt: Métodos de energia livre e amostragem avançada.
+#      links:
+#        orcid: https://orcid.org/
+#        github: https://github.com/
+
+#- id: phd
+#  title_en: PhD Students
+#  title_pt: Doutorado
+#  members:
+#    - name: João P. Souza
+#      role_en: PhD Student
+#      role_pt: Doutorando
+#      bio_en: Machine-learned potentials for catalysis.
+#      bio_pt: Potenciais por aprendizado de máquina para catálise.
+#      links:
+#        lattes: http://lattes.cnpq.br/
+#        github: https://github.com/
+#    - name: Carla M. Ferreira
+#      role_en: PhD Student
+#      role_pt: Doutoranda
+#      bio_en: Molecular dynamics of membrane proteins.
+#      bio_pt: Dinâmica molecular de proteínas de membrana.
+#      links:
+#        lattes: http://lattes.cnpq.br/
+
+#- id: masters
+#  title_en: MSc Students
+#  title_pt: Mestrado
+#  members:
+#    - name: Lucas R. Almeida
+#      role_en: MSc Student
+#      role_pt: Mestrando
+#      links:
+#        lattes: http://lattes.cnpq.br/
+#    - name: Beatriz S. Lima
+#      role_en: MSc Student
+#      role_pt: Mestranda
+#      links:
+#        lattes: http://lattes.cnpq.br/
+
+- id: undergrad
+  title_en: Undergraduate Researchers
+  title_pt: Iniciação Científica
+  members:
+    - name: Iago Kevin
+      role_en: Undergraduate Researcher (B.Sc. Chemical Engineering)
+      role_pt: Aluno de Iniciação Científica (Bac. Eng. Química)
+
+#- id: alumni
+#  title_en: Alumni
+#  title_pt: Ex-membros
+#  compact: true
+#  members:
+#    - name: Dr. Rafael G. Martins
+#      role_en: PhD
+#      role_pt: Doutorado
+#      years: 2019–2024
+#      now_en: Postdoc, Example Institute
+#      now_pt: Pós-doc, Instituto Exemplo
+#    - name: Juliana C. Pereira
+#      role_en: MSc
+#      role_pt: Mestrado
+#      years: 2021–2023
+#      now_en: Data scientist, industry
+#      now_pt: Cientista de dados, indústria

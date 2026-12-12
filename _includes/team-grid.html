@@ -1,0 +1,47 @@
+{%- comment -%} Grade da equipe a partir de _data/team.yml {%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- for section in site.data.team %}
+<section class="team-section" id="{{ section.id }}">
+  <h2 class="team-section-title">{% if page.lang == "pt" %}{{ section.title_pt }}{% else %}{{ section.title_en }}{% endif %}</h2>
+
+  {%- if section.compact %}
+  <ul class="alumni-list">
+    {%- for m in section.members %}
+    <li>
+      <strong>{% if m.links.website %}<a href="{{ m.links.website }}" target="_blank" rel="noopener">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</strong>
+      <span>{% if page.lang == "pt" %}{{ m.role_pt }}{% else %}{{ m.role_en }}{% endif %}{% if m.years %} · {{ m.years }}{% endif %}</span>
+      {%- assign now = m.now_pt -%}{%- if page.lang != "pt" -%}{%- assign now = m.now_en -%}{%- endif -%}
+      {%- if now %}<span class="alumni-now">→ {{ now }}</span>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <div class="team-grid{% if section.featured %} team-grid--featured{% endif %}">
+    {%- for m in section.members %}
+    <article class="member">
+      <div class="member-photo">
+        <img src="{{ m.photo | default: '/assets/img/team/placeholder.svg' | relative_url }}" alt="{{ m.name }}" loading="lazy">
+      </div>
+      <div class="member-body">
+        <h3 class="member-name">{{ m.name }}</h3>
+        <p class="member-role">{% if page.lang == "pt" %}{{ m.role_pt }}{% else %}{{ m.role_en }}{% endif %}</p>
+        {%- assign bio = m.bio_pt -%}{%- if page.lang != "pt" -%}{%- assign bio = m.bio_en -%}{%- endif -%}
+        {%- if bio %}
+        <p class="member-bio">{{ bio }}</p>
+        {%- endif %}
+        <ul class="member-links">
+          {%- if m.email %}<li><a href="mailto:{{ m.email }}" title="{{ t.team.email }}" aria-label="{{ t.team.email }}">{% include icon.html name="email" %}</a></li>{% endif %}
+          {%- if m.links.lattes %}<li><a href="{{ m.links.lattes }}" target="_blank" rel="noopener" title="Lattes" aria-label="Lattes">{% include icon.html name="lattes" %}</a></li>{% endif %}
+          {%- if m.links.orcid %}<li><a href="{{ m.links.orcid }}" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID">{% include icon.html name="orcid" %}</a></li>{% endif %}
+          {%- if m.links.scholar %}<li><a href="{{ m.links.scholar }}" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">{% include icon.html name="scholar" %}</a></li>{% endif %}
+          {%- if m.links.github %}<li><a href="{{ m.links.github }}" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">{% include icon.html name="github" %}</a></li>{% endif %}
+          {%- if m.links.linkedin %}<li><a href="{{ m.links.linkedin }}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">{% include icon.html name="linkedin" %}</a></li>{% endif %}
+          {%- if m.links.website %}<li><a href="{{ m.links.website }}" target="_blank" rel="noopener" title="Website" aria-label="Website">{% include icon.html name="web" %}</a></li>{% endif %}
+        </ul>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>
+{%- endfor %}

@@ -1,0 +1,35 @@
+# Linhas de pesquisa. Cada item aparece:
+#   • no submenu "Research" do cabeçalho,
+#   • nos cartões da página inicial e da página Research.
+# O texto completo de cada linha fica em research/<slug>.md (inglês)
+# e pt/research/<slug>.md (português).
+#
+# Para criar uma nova linha: copie um bloco abaixo, mude o slug e crie os dois arquivos .md.
+
+- slug: quantum-chemistry
+  image: /assets/img/research/quantum-chemistry.svg
+  title_en: Quantum Chemistry & Reactivity
+  title_pt: Química Quântica e Reatividade
+  summary_en: Electronic-structure methods to unravel reaction mechanisms, spectroscopy and catalysis.
+  summary_pt: Métodos de estrutura eletrônica para desvendar mecanismos de reação, espectroscopia e catálise.
+
+- slug: biomolecular-dynamics
+  image: /assets/img/research/biomolecular-dynamics.svg
+  title_en: Biomolecular Dynamics
+  title_pt: Dinâmica de Biomoléculas
+  summary_en: Molecular dynamics of proteins, membranes and nucleic acids, from folding to ligand binding.
+  summary_pt: Dinâmica molecular de proteínas, membranas e ácidos nucleicos, do enovelamento à ligação de ligantes.
+
+- slug: materials-interfaces
+  image: /assets/img/research/materials-interfaces.svg
+  title_en: Materials & Interfaces
+  title_pt: Materiais e Interfaces
+  summary_en: Atomistic modelling of solids, surfaces, porous materials and solid–liquid interfaces.
+  summary_pt: Modelagem atomística de sólidos, superfícies, materiais porosos e interfaces sólido–líquido.
+
+- slug: methods-machine-learning
+  image: /assets/img/research/methods-machine-learning.svg
+  title_en: Methods & Machine Learning
+  title_pt: Métodos e Aprendizado de Máquina
+  summary_en: New simulation methods, enhanced sampling and machine-learned interatomic potentials.
+  summary_pt: Novos métodos de simulação, amostragem avançada e potenciais interatômicos por aprendizado de máquina.

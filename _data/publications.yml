@@ -1,0 +1,53 @@
+# Publicações do grupo. A página Publications agrupa por ano (mais recente primeiro)
+# e numera automaticamente. A ordem dentro de cada ano é a ordem deste arquivo.
+#
+# Campos:
+#   year, authors, title, journal        (obrigatórios)
+#   volume, issue, pages                 (opcionais)
+#   doi        só o código, sem "https://doi.org/"  (ex.: 10.1021/acs.jctc.0c00000)
+#   url        link alternativo, se não houver DOI
+#   pdf        arquivo em assets/files/papers/ (só se a licença permitir)
+#   preprint, code, data   links extras (opcionais)
+#   image      figura/TOC (opcional), ex.: /assets/img/papers/2026-silva.png
+#   featured: true   destaca o artigo
+#
+# Os nomes listados em "lab_authors" no _config.yml aparecem em negrito.
+#
+# ATENÇÃO: as entradas abaixo são EXEMPLOS FICTÍCIOS – substitua pelas publicações reais.
+
+- year: 2026
+  authors: "Souza, J. P.; Oliveira, A. B.; Silva, M. A."
+  title: "[Example] Machine-learned interatomic potentials for heterogeneous catalysis"
+  journal: "Journal Name"
+  volume: "00"
+  pages: "000–000"
+  featured: true
+
+- year: 2026
+  authors: "Ferreira, C. M.; Silva, M. A."
+  title: "[Example] Lipid–protein interactions from long-timescale molecular dynamics"
+  journal: "Journal Name"
+  volume: "00"
+  pages: "000–000"
+
+- year: 2025
+  authors: "Oliveira, A. B.; Almeida, L. R.; Collaborator, X.; Silva, M. A."
+  title: "[Example] Enhanced-sampling free-energy landscapes of conformational transitions"
+  journal: "Journal Name"
+  volume: "00"
+  issue: "0"
+  pages: "000–000"
+
+- year: 2024
+  authors: "Martins, R. G.; Silva, M. A."
+  title: "[Example] Solvent effects on reaction barriers: a QM/MM perspective"
+  journal: "Journal Name"
+  volume: "00"
+  pages: "000–000"
+
+- year: 2023
+  authors: "Pereira, J. C.; Martins, R. G.; Silva, M. A."
+  title: "[Example] Adsorption of small molecules in porous materials from first principles"
+  journal: "Journal Name"
+  volume: "00"
+  pages: "000–000"

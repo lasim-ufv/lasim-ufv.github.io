@@ -1,0 +1,31 @@
+{%- comment -%} Recursos públicos (softwares, dados, materiais) a partir de _data/resources.yml {%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- for cat in site.data.resources %}
+<section class="resource-section" id="{{ cat.id }}">
+  <h2 class="resource-section-title">
+    <span class="resource-section-icon">{% include icon.html name=cat.icon %}</span>
+    {% if page.lang == "pt" %}{{ cat.title_pt }}{% else %}{{ cat.title_en }}{% endif %}
+  </h2>
+  <div class="resource-grid">
+    {%- for r in cat.items %}
+    {%- if r.file -%}
+      {%- assign r_href = r.file | relative_url -%}{%- assign r_label = t.resources.download -%}{%- assign r_icon = "download" -%}
+    {%- else -%}
+      {%- assign r_href = r.url -%}{%- assign r_label = t.resources.open -%}{%- assign r_icon = "external" -%}
+    {%- endif %}
+    <article class="resource">
+      <h3 class="resource-title"><a href="{{ r_href }}"{% unless r.file %} target="_blank" rel="noopener"{% endunless %}{% if r.file %} download{% endif %}>{{ r.title }}</a></h3>
+      <p class="resource-desc">{% if page.lang == "pt" %}{{ r.description_pt }}{% else %}{{ r.description_en }}{% endif %}</p>
+      {%- if r.tags %}
+      <p class="resource-tags">{% for tag in r.tags %}<span class="tag tag--muted">{{ tag }}</span>{% endfor %}</p>
+      {%- endif %}
+      <div class="resource-foot">
+        <a class="button button--small" href="{{ r_href }}"{% unless r.file %} target="_blank" rel="noopener"{% endunless %}{% if r.file %} download{% endif %}>{% include icon.html name=r_icon %} {{ r_label }}</a>
+        {%- if r.license %}<span class="resource-meta">{{ t.resources.license }}: {{ r.license }}</span>{% endif %}
+        {%- if r.citation %}<a class="resource-meta" href="{{ r.citation }}" target="_blank" rel="noopener">Cite</a>{% endif %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+{%- endfor %}

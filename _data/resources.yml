@@ -1,0 +1,55 @@
+# Recursos disponibilizados publicamente pelo grupo (página Resources).
+# Cada categoria vira uma seção. Ícones disponíveis: code, data, book, web, download, github.
+#
+# Para cada item:
+#   title                              nome do recurso
+#   description_en / description_pt    descrição curta
+#   url   -> link externo (GitHub, Zenodo, figshare…)   OU
+#   file  -> arquivo dentro do site, em assets/files/  (ex.: /assets/files/tutorial-md.pdf)
+#   tags, license, citation            opcionais
+#
+# Dica: arquivos grandes (> 50 MB) devem ir para o Zenodo/figshare e entrar aqui como "url".
+#
+# ATENÇÃO: os itens abaixo são EXEMPLOS – substitua pelos recursos reais do grupo.
+
+- id: software
+  icon: code
+  title_en: Software & Code
+  title_pt: Softwares e Códigos
+  items:
+    - title: example-analysis-toolkit
+      description_en: Python scripts to analyse molecular dynamics trajectories (RMSD, contacts, clustering).
+      description_pt: Scripts em Python para analisar trajetórias de dinâmica molecular (RMSD, contatos, agrupamento).
+      url: https://github.com/
+      tags: [Python, MDAnalysis]
+      license: MIT
+    - title: example-force-field-parameters
+      description_en: Force-field parameters developed by the group, ready to use with GROMACS and AMBER.
+      description_pt: Parâmetros de campo de força desenvolvidos pelo grupo, prontos para GROMACS e AMBER.
+      url: https://github.com/
+      tags: [GROMACS, AMBER]
+      license: CC-BY 4.0
+
+- id: data
+  icon: data
+  title_en: Datasets
+  title_pt: Conjuntos de Dados
+  items:
+    - title: Example dataset of optimized geometries
+      description_en: Optimized structures and energies used in our publications, deposited on Zenodo.
+      description_pt: Estruturas otimizadas e energias usadas em nossas publicações, depositadas no Zenodo.
+      url: https://zenodo.org/
+      tags: [DFT, XYZ]
+      license: CC-BY 4.0
+
+- id: teaching
+  icon: book
+  title_en: Tutorials & Teaching Material
+  title_pt: Tutoriais e Material Didático
+  items:
+    - title: Getting started with molecular dynamics
+      description_en: Step-by-step tutorial with example input files (download).
+      description_pt: Tutorial passo a passo com arquivos de entrada de exemplo (download).
+      file: /assets/files/example-tutorial.md
+      tags: [Tutorial]
+      license: CC-BY 4.0

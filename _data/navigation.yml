@@ -1,0 +1,18 @@
+# Ordem das abas do menu principal.
+# "key" aponta para o rótulo em _data/i18n.yml (nav.<key>).
+# "url" é o endereço da versão em inglês; a versão em português é a mesma com /pt na frente.
+# A aba "research" ganha automaticamente um submenu com as linhas de _data/research.yml.
+
+- key: about
+  url: /about/
+- key: research
+  url: /research/
+  submenu: research
+- key: publications
+  url: /publications/
+- key: team
+  url: /team/
+- key: resources
+  url: /resources/
+- key: news
+  url: /news/

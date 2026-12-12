@@ -1,0 +1,23 @@
+{%- comment -%}
+  Cartões das linhas de pesquisa (_data/research.yml).
+  Parâmetro opcional: exclude="slug" para esconder uma linha (usado na própria página da linha).
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- if page.lang == "pt" -%}{%- assign lp = "/pt" -%}{%- else -%}{%- assign lp = "" -%}{%- endif -%}
+<div class="card-grid">
+  {%- for line in site.data.research %}
+  {%- unless line.slug == include.exclude %}
+  {%- assign line_url = lp | append: "/research/" | append: line.slug | append: "/" %}
+  <a class="research-card" href="{{ line_url | relative_url }}">
+    <div class="research-card-media">
+      <img src="{{ line.image | relative_url }}" alt="" loading="lazy">
+    </div>
+    <div class="research-card-body">
+      <h3>{% if page.lang == "pt" %}{{ line.title_pt }}{% else %}{{ line.title_en }}{% endif %}</h3>
+      <p>{% if page.lang == "pt" %}{{ line.summary_pt }}{% else %}{{ line.summary_en }}{% endif %}</p>
+      <span class="card-link">{{ t.research.read_more }} {% include icon.html name="arrow" %}</span>
+    </div>
+  </a>
+  {%- endunless %}
+  {%- endfor %}
+</div>

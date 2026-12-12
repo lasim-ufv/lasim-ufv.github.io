@@ -1,0 +1,52 @@
+{%- comment -%} Lista de publicações a partir de _data/publications.yml, agrupada por ano, com busca. {%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign pubs = site.data.publications -%}
+{%- assign groups = pubs | group_by: "year" | sort: "name" | reverse -%}
+{%- assign n = pubs.size -%}
+<div class="pub-tools">
+  <label class="visually-hidden" for="pub-search">{{ t.publications.search }}</label>
+  <input class="pub-search" id="pub-search" type="search" placeholder="{{ t.publications.search }}" autocomplete="off" data-pub-search>
+  <span class="pub-count"><span data-pub-count>{{ n }}</span> {{ t.publications.total }}</span>
+</div>
+<div class="pub-years" data-pub-years>
+  {%- for g in groups %}
+  <a href="#y{{ g.name }}">{{ g.name }}</a>
+  {%- endfor %}
+</div>
+
+<div class="publications" data-pubs>
+  {%- for g in groups %}
+  <section class="pub-year" id="y{{ g.name }}" data-pub-year>
+    <h2 class="pub-year-title">{{ g.name }}</h2>
+    <ol class="pub-list">
+      {%- for p in g.items %}
+      {%- assign authors = p.authors -%}
+      {%- for name in site.lab_authors -%}
+        {%- assign strong = "<strong>" | append: name | append: "</strong>" -%}
+        {%- assign authors = authors | replace: name, strong -%}
+      {%- endfor %}
+      <li class="pub{% if p.featured %} pub--featured{% endif %}" value="{{ n }}" data-pub>
+        <span class="pub-num">{{ n }}</span>
+        <div class="pub-body">
+          <p class="pub-title">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ p.title }}</a>{% elsif p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
+          <p class="pub-authors">{{ authors }}</p>
+          <p class="pub-venue"><em>{{ p.journal }}</em>{% if p.volume %} <b>{{ p.volume }}</b>{% endif %}{% if p.issue %} ({{ p.issue }}){% endif %}{% if p.pages %}, {{ p.pages }}{% endif %} ({{ p.year }})</p>
+          <p class="pub-links">
+            {%- if p.doi %}<a class="tag" href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}
+            {%- if p.pdf %}<a class="tag" href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+            {%- if p.preprint %}<a class="tag" href="{{ p.preprint }}" target="_blank" rel="noopener">Preprint</a>{% endif %}
+            {%- if p.code %}<a class="tag" href="{{ p.code }}" target="_blank" rel="noopener">Code</a>{% endif %}
+            {%- if p.data %}<a class="tag" href="{{ p.data }}" target="_blank" rel="noopener">Data</a>{% endif %}
+          </p>
+        </div>
+        {%- if p.image %}
+        <img class="pub-image" src="{{ p.image | relative_url }}" alt="" loading="lazy">
+        {%- endif %}
+      </li>
+      {%- assign n = n | minus: 1 -%}
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endfor %}
+</div>
+<p class="empty" hidden data-pub-empty>{{ t.publications.no_results }}</p>

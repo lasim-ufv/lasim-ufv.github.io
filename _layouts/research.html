@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- if page.lang == "pt" -%}{%- assign lp = "/pt" -%}{%- else -%}{%- assign lp = "" -%}{%- endif -%}
+{%- assign line = site.data.research | where: "slug", page.line | first -%}
+{%- if page.lang == "pt" -%}{%- assign line_title = line.title_pt -%}{%- assign line_summary = line.summary_pt -%}{%- else -%}{%- assign line_title = line.title_en -%}{%- assign line_summary = line.summary_en -%}{%- endif -%}
+<section class="page-hero page-hero--image" style="--hero-img: url('{{ line.image | relative_url }}')">
+  <div class="container">
+    <p class="kicker"><a href="{{ lp | append: '/research/' | relative_url }}">{{ t.nav.research }}</a></p>
+    <h1 class="page-title">{{ page.title | default: line_title }}</h1>
+    <p class="page-subtitle">{{ line_summary }}</p>
+  </div>
+</section>
+
+<div class="container page-body">
+  <div class="content">
+    {{ content }}
+  </div>
+</div>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section-title">{{ t.research.other_lines }}</h2>
+    {% include research-cards.html exclude=page.line %}
+    <p class="section-more"><a class="button button--ghost" href="{{ lp | append: '/research/' | relative_url }}">{{ t.research.back }}</a></p>
+  </div>
+</section>

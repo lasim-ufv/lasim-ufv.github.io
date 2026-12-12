@@ -1,0 +1,65 @@
+---
+layout: default
+---
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- if page.lang == "pt" -%}{%- assign lp = "/pt" -%}{%- assign site_name = site.title_full -%}{%- else -%}{%- assign lp = "" -%}{%- assign site_name = site.title_full_en -%}{%- endif -%}
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="hero-kicker">{{ site.title }} · {{ site_name }}</p>
+      <h1 class="hero-title">{{ page.hero_title | default: t.home.hero_title }}</h1>
+      <p class="hero-subtitle">{{ page.hero_subtitle | default: t.home.hero_subtitle }}</p>
+      <div class="hero-actions">
+        <a class="button" href="{{ lp | append: '/research/' | relative_url }}">{{ t.home.cta_research }}</a>
+        <a class="button button--ghost" href="{{ lp | append: '/team/' | relative_url }}">{{ t.home.cta_team }}</a>
+      </div>
+      {% include social.html class="social--hero" email=true %}
+    </div>
+    <div class="hero-carousel">
+      {% include carousel.html %}
+    </div>
+  </div>
+  <a class="hero-scroll" href="#home-research" aria-label="{{ t.home.research_heading }}">
+    <span></span>
+  </a>
+</section>
+
+{%- assign intro = content | strip -%}
+{%- if intro != "" %}
+<section class="section section--intro">
+  <div class="container container--narrow content intro-text">
+    {{ content }}
+  </div>
+</section>
+{%- endif %}
+
+<section class="section" id="home-research">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">{{ t.home.research_heading }}</h2>
+      <p class="section-lead">{{ t.home.research_intro }}</p>
+    </div>
+    {% include research-cards.html %}
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <h2 class="section-title">{{ t.home.news_heading }}</h2>
+      <a class="button button--ghost" href="{{ lp | append: '/news/' | relative_url }}">{{ t.home.all_news }}</a>
+    </div>
+    {% include news-list.html limit=3 %}
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container cta-inner">
+    <div>
+      <h2>{{ t.home.join_heading }}</h2>
+      <p>{{ t.home.join_text }}</p>
+    </div>
+    <a class="button button--light" href="mailto:{{ site.email }}">{{ t.home.join_button }}</a>
+  </div>
+</section>

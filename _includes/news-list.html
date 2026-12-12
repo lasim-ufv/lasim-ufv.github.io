@@ -1,0 +1,45 @@
+{%- comment -%}
+  Lista de notícias do idioma da página.
+  Na versão em português, notícias que só existem em inglês também aparecem (marcadas "em inglês").
+  Parâmetro opcional: limit=3
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign pt_urls = "" -%}
+{%- if page.lang == "pt" -%}
+  {%- for p in site.posts -%}
+    {%- if p.lang == "pt" -%}{%- assign pt_urls = pt_urls | append: p.url | append: "|" -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign shown = 0 -%}
+<div class="news-grid{% if include.limit %} news-grid--compact{% endif %}">
+  {%- for post in site.posts %}
+  {%- assign show = false -%}
+  {%- assign fallback = false -%}
+  {%- if post.lang == page.lang -%}
+    {%- assign show = true -%}
+  {%- elsif page.lang == "pt" and post.lang == "en" -%}
+    {%- assign target = "/pt" | append: post.url | append: "|" -%}
+    {%- unless pt_urls contains target -%}{%- assign show = true -%}{%- assign fallback = true -%}{%- endunless -%}
+  {%- endif -%}
+  {%- if show %}
+  {%- assign shown = shown | plus: 1 -%}
+  {%- if include.limit and shown > include.limit %}{% break %}{% endif %}
+  <article class="news-card">
+    {%- if post.image %}
+    <a class="news-card-media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
+    </a>
+    {%- endif %}
+    <div class="news-card-body">
+      <p class="news-date"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include date.html date=post.date %}</time>{% if fallback %} <span class="badge">{{ t.news.translation_missing }}</span>{% endif %}</p>
+      <h3 class="news-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <p class="news-excerpt">{{ post.excerpt | strip_html | strip | truncatewords: 32 }}</p>
+      <a class="card-link" href="{{ post.url | relative_url }}">{{ t.news.read_more }} {% include icon.html name="arrow" %}</a>
+    </div>
+  </article>
+  {%- endif %}
+  {%- endfor %}
+</div>
+{%- if shown == 0 %}
+<p class="empty">{{ t.news.empty }}</p>
+{%- endif %}

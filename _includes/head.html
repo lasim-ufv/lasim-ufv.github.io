@@ -1,0 +1,23 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- if page.lang == "pt" -%}{%- assign site_name = site.title_full -%}{%- else -%}{%- assign site_name = site.title_full_en -%}{%- endif -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }} – {{ site_name }}</title>
+<meta name="description" content="{% if page.description %}{{ page.description | strip_html | strip }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | strip | truncatewords: 30 }}{% else %}{{ site.description | strip }}{% endif %}">
+<meta property="og:title" content="{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/img/og-image.jpg' | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- include lang-url.html %}
+<link rel="alternate" hreflang="{% if page.lang == 'pt' %}pt-BR{% else %}en{% endif %}" href="{{ page.url | absolute_url }}">
+{%- if other_exists %}
+<link rel="alternate" hreflang="{% if other_lang == 'pt' %}pt-BR{% else %}en{% endif %}" href="{{ other_url | absolute_url }}">
+{%- endif %}
+<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+<meta name="theme-color" content="#062C24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">

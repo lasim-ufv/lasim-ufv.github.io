@@ -1,0 +1,14 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+---
+<section class="container notfound">
+  <img src="{{ '/assets/img/mascot.webp' | relative_url }}" alt="">
+  <p class="notfound-code">4<span>0</span>4</p>
+  <h1>{{ site.data.i18n.en.notfound.title }}</h1>
+  <p>{{ site.data.i18n.en.notfound.text }}</p>
+  <p lang="pt-BR"><em>{{ site.data.i18n.pt.notfound.text }}</em></p>
+  <p><a class="button" href="{{ '/' | relative_url }}">{{ site.data.i18n.en.notfound.button }}</a>
+     <a class="button button--ghost" href="{{ '/pt/' | relative_url }}">{{ site.data.i18n.pt.notfound.button }}</a></p>
+</section>

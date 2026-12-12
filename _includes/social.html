@@ -1,0 +1,13 @@
+{%- comment -%} Ícones das redes sociais definidas em _config.yml (social:). {%- endcomment -%}
+<ul class="social{% if include.class %} {{ include.class }}{% endif %}">
+  {%- for s in site.social %}
+  {%- assign s_name = s[0] -%}
+  {%- assign s_url = s[1] -%}
+  {%- if s_url and s_url != "" %}
+  <li><a href="{{ s_url }}" target="_blank" rel="noopener" aria-label="{{ s_name | capitalize }}" title="{{ s_name | capitalize }}">{% include icon.html name=s_name %}</a></li>
+  {%- endif %}
+  {%- endfor %}
+  {%- if site.email and include.email %}
+  <li><a href="mailto:{{ site.email }}" aria-label="E-mail" title="E-mail">{% include icon.html name="email" %}</a></li>
+  {%- endif %}
+</ul>

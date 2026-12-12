@@ -1,0 +1,57 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- if page.lang == "pt" -%}{%- assign lp = "/pt" -%}{%- assign site_name = site.title_full -%}{%- else -%}{%- assign lp = "" -%}{%- assign site_name = site.title_full_en -%}{%- endif -%}
+{%- assign home_url = lp | append: "/" -%}
+<a class="skip-link" href="#main">{{ t.skip }}</a>
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="{{ home_url | relative_url }}" aria-label="{{ site.title }} – {{ site_name }}">
+      <img class="brand-logo" src="{{ '/assets/img/logo-mark.webp' | relative_url }}" alt="" width="48" height="48">
+      <span class="brand-text">
+        <span class="brand-name">{{ site.title }}</span>
+        <span class="brand-sub">{{ site_name }}</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      <span class="visually-hidden">{{ t.menu }}</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+      <ul class="nav-list">
+        {%- for item in site.data.navigation %}
+        {%- assign item_url = lp | append: item.url -%}
+        {%- assign is_active = false -%}
+        {%- assign url_start = page.url | slice: 0, item_url.size -%}
+        {%- if url_start == item_url -%}{%- assign is_active = true -%}{%- endif %}
+        {%- if item.submenu == "research" %}
+        <li class="nav-item has-sub{% if is_active %} is-active{% endif %}" data-sub>
+          <a class="nav-link" href="{{ item_url | relative_url }}"{% if page.url == item_url %} aria-current="page"{% endif %}>{{ t.nav[item.key] }}</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="{{ t.nav[item.key] }}" data-sub-toggle>
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="submenu">
+            <li><a href="{{ item_url | relative_url }}">{{ t.nav.research_overview }}</a></li>
+            {%- for line in site.data.research %}
+            {%- assign line_url = item_url | append: line.slug | append: "/" %}
+            <li><a href="{{ line_url | relative_url }}"{% if page.url == line_url %} aria-current="page"{% endif %}>{% if page.lang == "pt" %}{{ line.title_pt }}{% else %}{{ line.title_en }}{% endif %}</a></li>
+            {%- endfor %}
+          </ul>
+        </li>
+        {%- else %}
+        <li class="nav-item{% if is_active %} is-active{% endif %}">
+          <a class="nav-link" href="{{ item_url | relative_url }}"{% if page.url == item_url %} aria-current="page"{% endif %}>{{ t.nav[item.key] }}</a>
+        </li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+
+      <a class="lang-switch" href="{{ other_url | relative_url }}" hreflang="{% if other_lang == 'pt' %}pt-BR{% else %}en{% endif %}" lang="{% if other_lang == 'pt' %}pt-BR{% else %}en{% endif %}" data-lang-switch="{{ other_lang }}" title="{{ site.data.i18n[other_lang].lang_name }}">
+        <span class="lang-opt{% if page.lang == 'en' %} is-current{% endif %}">EN</span>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <span class="lang-opt{% if page.lang == 'pt' %} is-current{% endif %}">PT</span>
+        <span class="visually-hidden">– {{ site.data.i18n[other_lang].lang_name }}</span>
+      </a>
+    </nav>
+  </div>
+</header>

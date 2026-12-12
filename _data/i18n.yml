@@ -1,0 +1,132 @@
+# Textos fixos da interface (menus, botões, rótulos) em cada idioma.
+# Para mudar um texto do menu ou do rodapé, edite aqui.
+
+en:
+  lang_name: English
+  lang_short: EN
+  skip: Skip to content
+  menu: Menu
+  nav:
+    about: About us
+    research: Research
+    research_overview: Overview
+    publications: Publications
+    team: Team
+    resources: Resources
+    news: News
+  home:
+    hero_title: Molecular simulations for a <mark>sustainable</mark> future
+    hero_subtitle: Computational chemistry and biocatalysis to depolymerize plastic waste and remediate industrial residues.
+    cta_research: Our research
+    cta_team: Meet the team
+    research_heading: Research
+    research_intro: We combine molecular simulations, quantum chemistry and data to understand – and design – enzymes and processes for a circular economy.
+    news_heading: Latest news
+    all_news: All news
+    join_heading: Join <mark>LaSIM</mark>
+    join_text: We are always looking for motivated students and postdocs. Get in touch to learn about open positions.
+    join_button: Contact us
+  carousel:
+    label: Our projects
+    prev: Previous project
+    next: Next project
+    pause: Pause automatic slideshow
+    play: Play automatic slideshow
+    goto: Go to project
+    status: Project
+  research:
+    read_more: Learn more
+    other_lines: Other research lines
+    back: All research lines
+  publications:
+    search: Search by title, author, journal or year…
+    no_results: No publications match your search.
+    total: publications
+  team:
+    email: E-mail
+  resources:
+    download: Download
+    open: Open
+    license: License
+  news:
+    read_more: Read more
+    back: All news
+    posted: Posted on
+    translation_missing: (in English)
+    empty: No news yet.
+  footer:
+    contact: Contact
+    pages: Pages
+    follow: Follow us
+    rights: All rights reserved.
+    top: Back to top
+  notfound:
+    title: Page not found
+    text: Sorry, the page you are looking for does not exist or has moved.
+    button: Go to the home page
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+
+pt:
+  lang_name: Português
+  lang_short: PT
+  skip: Pular para o conteúdo
+  menu: Menu
+  nav:
+    about: Sobre nós
+    research: Pesquisa
+    research_overview: Visão geral
+    publications: Publicações
+    team: Equipe
+    resources: Recursos
+    news: Notícias
+  home:
+    hero_title: Simulações moleculares para um futuro <mark>sustentável</mark>
+    hero_subtitle: Química computacional e biocatálise para despolimerizar resíduos plásticos e remediar resíduos industriais.
+    cta_research: Nossa pesquisa
+    cta_team: Conheça a equipe
+    research_heading: Pesquisa
+    research_intro: Combinamos simulações moleculares, química quântica e dados para entender – e projetar – enzimas e processos para uma economia circular.
+    news_heading: Últimas notícias
+    all_news: Todas as notícias
+    join_heading: Faça parte do <mark>LaSIM</mark>
+    join_text: Estamos sempre em busca de estudantes e pós-doutorandos motivados. Entre em contato para saber das vagas abertas.
+    join_button: Fale conosco
+  carousel:
+    label: Nossos projetos
+    prev: Projeto anterior
+    next: Próximo projeto
+    pause: Pausar a troca automática
+    play: Retomar a troca automática
+    goto: Ir para o projeto
+    status: Projeto
+  research:
+    read_more: Saiba mais
+    other_lines: Outras linhas de pesquisa
+    back: Todas as linhas de pesquisa
+  publications:
+    search: Buscar por título, autor, revista ou ano…
+    no_results: Nenhuma publicação corresponde à busca.
+    total: publicações
+  team:
+    email: E-mail
+  resources:
+    download: Baixar
+    open: Abrir
+    license: Licença
+  news:
+    read_more: Leia mais
+    back: Todas as notícias
+    posted: Publicado em
+    translation_missing: (em inglês)
+    empty: Nenhuma notícia ainda.
+  footer:
+    contact: Contato
+    pages: Páginas
+    follow: Siga-nos
+    rights: Todos os direitos reservados.
+    top: Voltar ao topo
+  notfound:
+    title: Página não encontrada
+    text: Desculpe, a página que você procura não existe ou mudou de endereço.
+    button: Ir para a página inicial
+  months: [janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro]

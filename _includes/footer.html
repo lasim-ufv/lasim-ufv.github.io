@@ -1,0 +1,51 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- if page.lang == "pt" -%}{%- assign lp = "/pt" -%}{%- assign site_name = site.title_full -%}{%- assign inst_name = site.institution.name_pt -%}{%- else -%}{%- assign lp = "" -%}{%- assign site_name = site.title_full_en -%}{%- assign inst_name = site.institution.name -%}{%- endif -%}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-about">
+      <div class="footer-brand">
+        <img src="{{ '/assets/img/logo-mark.webp' | relative_url }}" alt="" width="52" height="52">
+        <div>
+          <strong>{{ site.title }}</strong>
+          <span>{{ site_name }}</span>
+        </div>
+      </div>
+      <address class="footer-address">
+        {% include icon.html name="pin" %}
+        <span>
+          {%- for line in site.address %}{{ line }}<br>{% endfor -%}
+          <a href="{{ site.institution.url }}" target="_blank" rel="noopener">{{ inst_name }}</a>
+        </span>
+      </address>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-title">{{ t.footer.pages }}</h2>
+      <ul class="footer-links">
+        {%- for item in site.data.navigation %}
+        <li><a href="{{ lp | append: item.url | relative_url }}">{{ t.nav[item.key] }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-title">{{ t.footer.contact }}</h2>
+      {%- if site.email %}
+      <p><a class="footer-email" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      {%- endif %}
+      <h2 class="footer-title footer-title--sub">{{ t.footer.follow }}</h2>
+      {% include social.html %}
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© {{ site.time | date: "%Y" }} {{ site.title }} – {{ site_name }}. {{ t.footer.rights }}</span>
+      <a href="{{ site.institution.url }}" target="_blank" rel="noopener">{{ inst_name }}</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="{{ t.footer.top }}" title="{{ t.footer.top }}" data-to-top>
+  {% include icon.html name="up" %}
+</button>

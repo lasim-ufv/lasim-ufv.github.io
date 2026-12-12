@@ -1,0 +1,50 @@
+# Carrossel de projetos da página inicial.
+# Cada item é um slide: imagem + legenda (título e texto) abaixo, em inglês e português.
+#
+# Campos:
+#   image              caminho da imagem (.jpg, .png, .webp ou .svg) em assets/img/projects/
+#                      Formato ideal: horizontal 4:3 (ex.: 1200x900 px), até ~300 KB.
+#   alt_en / alt_pt    descrição da imagem para leitores de tela
+#   title_en / title_pt   título curto do projeto
+#   caption_en / caption_pt   legenda explicativa (1–2 frases)
+#   link               (opcional) página interna de inglês, ex.: /research/pet/  – o site
+#                      acrescenta /pt automaticamente na versão em português.
+#
+# A ordem dos slides é a ordem deste arquivo. Para tirar um slide, apague o bloco.
+# ATENÇÃO: imagens e textos abaixo são EXEMPLOS – substitua pelos projetos reais.
+
+- image: /assets/img/projects/pet-depolymerization.svg
+  alt_en: Illustration of an enzyme breaking a PET chain into monomers
+  alt_pt: Ilustração de uma enzima quebrando uma cadeia de PET em monômeros
+  title_en: Enzymatic depolymerization of PET
+  title_pt: Despolimerização enzimática de PET
+  caption_en: We use molecular simulations to understand how PET-degrading enzymes bind and cleave the polymer, guiding the design of more efficient variants.
+  caption_pt: Usamos simulações moleculares para entender como enzimas que degradam PET se ligam ao polímero e o clivam, orientando o desenho de variantes mais eficientes.
+  link: /research/
+
+- image: /assets/img/projects/enzyme-dynamics.svg
+  alt_en: Illustration of a protein chain inside a simulation box filled with water molecules
+  alt_pt: Ilustração de uma cadeia de proteína dentro de uma caixa de simulação com moléculas de água
+  title_en: Enzyme dynamics and stability
+  title_pt: Dinâmica e estabilidade de enzimas
+  caption_en: Long molecular dynamics simulations reveal how temperature, solvent and mutations affect the flexibility and stability of biocatalysts.
+  caption_pt: Simulações longas de dinâmica molecular revelam como temperatura, solvente e mutações afetam a flexibilidade e a estabilidade de biocatalisadores.
+  link: /research/
+
+- image: /assets/img/projects/waste-remediation.svg
+  alt_en: Illustration of pollutant molecules converted into harmless small molecules
+  alt_pt: Ilustração de moléculas poluentes convertidas em moléculas pequenas e inócuas
+  title_en: Remediation of industrial waste
+  title_pt: Remediação de resíduos industriais
+  caption_en: We model how enzymes and materials capture and transform persistent pollutants from industrial effluents into harmless products.
+  caption_pt: Modelamos como enzimas e materiais capturam e transformam poluentes persistentes de efluentes industriais em produtos inócuos.
+  link: /research/
+
+- image: /assets/img/projects/reaction-mechanisms.svg
+  alt_en: Free-energy profile of a reaction with two transition states highlighted
+  alt_pt: Perfil de energia livre de uma reação com dois estados de transição destacados
+  title_en: Reaction mechanisms with QM/MM
+  title_pt: Mecanismos de reação com QM/MM
+  caption_en: Hybrid quantum mechanics/molecular mechanics calculations map the reaction pathways and energy barriers inside enzyme active sites.
+  caption_pt: Cálculos híbridos de mecânica quântica/mecânica molecular mapeiam os caminhos de reação e as barreiras de energia nos sítios ativos das enzimas.
+  link: /research/

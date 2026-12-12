@@ -1,0 +1,53 @@
+{%- comment -%}
+  Carrossel de projetos (dados em _data/carousel.yml).
+  Funciona sem JavaScript (rolagem lateral com "encaixe"); com JavaScript ganha
+  botões, indicadores, troca automática e navegação pelo teclado.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- if page.lang == "pt" -%}{%- assign lp = "/pt" -%}{%- else -%}{%- assign lp = "" -%}{%- endif -%}
+{%- assign slides = site.data.carousel -%}
+<div class="carousel" data-carousel data-interval="7000" role="region" aria-roledescription="carousel" aria-label="{{ t.carousel.label }}">
+  <div class="carousel-track" data-track tabindex="0">
+    {%- for s in slides %}
+    {%- if page.lang == "pt" -%}
+      {%- assign s_title = s.title_pt -%}{%- assign s_caption = s.caption_pt -%}{%- assign s_alt = s.alt_pt -%}
+    {%- else -%}
+      {%- assign s_title = s.title_en -%}{%- assign s_caption = s.caption_en -%}{%- assign s_alt = s.alt_en -%}
+    {%- endif %}
+    <figure class="slide" data-slide role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ slides.size }}">
+      <div class="slide-media">
+        <img src="{{ s.image | relative_url }}" alt="{{ s_alt }}"{% unless forloop.first %} loading="lazy"{% endunless %} width="1200" height="900">
+      </div>
+      <figcaption class="slide-caption">
+        <p class="slide-counter">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} / {% if slides.size < 10 %}0{% endif %}{{ slides.size }}</p>
+        <h2 class="slide-title">{{ s_title }}</h2>
+        <p class="slide-text">{{ s_caption }}</p>
+        {%- if s.link %}
+        <a class="card-link" href="{{ lp | append: s.link | relative_url }}">{{ t.research.read_more }} {% include icon.html name="arrow" %}</a>
+        {%- endif %}
+      </figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+
+  <div class="carousel-controls" data-controls hidden>
+    <div class="carousel-dots" role="group" aria-label="{{ t.carousel.label }}">
+      {%- for s in slides %}
+      <button class="carousel-dot" type="button" data-dot="{{ forloop.index0 }}" aria-label="{{ t.carousel.goto }} {{ forloop.index }}"></button>
+      {%- endfor %}
+    </div>
+    <div class="carousel-buttons">
+      <button class="carousel-btn" type="button" data-pause aria-label="{{ t.carousel.pause }}" data-label-pause="{{ t.carousel.pause }}" data-label-play="{{ t.carousel.play }}">
+        <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+      </button>
+      <button class="carousel-btn" type="button" data-prev aria-label="{{ t.carousel.prev }}">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="carousel-btn" type="button" data-next aria-label="{{ t.carousel.next }}">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-live></p>
+</div>
