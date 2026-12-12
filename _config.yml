@@ -36,11 +36,10 @@ email: mdpoleto@ufv.br
 # Redes sociais: deixe em branco ("") as que não usar – o ícone some.
 social:
   github: https://github.com/lasim-ufv
-  bluesky: ""
-  youtube: ""
-  instagram: ""
+  bluesky: "V"
+  youtube: "https://www.youtube.com/@mdpoleto"
+  instagram: "https://www.instagram.com/lasim.ufv?evlk=MWUzZmxrOXJlbDJtbA=="
   linkedin: ""
-  x: ""
 
 # Nomes de membros do grupo que aparecem em NEGRITO na lista de publicações.
 # Escreva exatamente como aparecem no campo "authors" de _data/publications.yml
@@ -82,3 +81,4 @@ exclude:
   - Gemfile.lock
   - vendor
   - .github
+  - .instructions.md
