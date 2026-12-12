@@ -14,7 +14,8 @@
 {%- if other_exists %}
 <link rel="alternate" hreflang="{% if other_lang == 'pt' %}pt-BR{% else %}en{% endif %}" href="{{ other_url | absolute_url }}">
 {%- endif %}
-<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}" type="image/png">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+<link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
 <meta name="theme-color" content="#062C24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
