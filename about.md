@@ -24,7 +24,7 @@ Our group makes use of the UFV HPC, located at the Viçosa Campus, and the SDumo
 
 ## Funding
 
-We gratefully acknowledge funding from: CNPq.
+We gratefully acknowledge funding from: the National Council for Scientific and Technological Development (CNPq).
 
 <!--## Join us-->
 
