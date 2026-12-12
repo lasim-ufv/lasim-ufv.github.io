@@ -11,7 +11,7 @@ permalink: /research/enzyme-electric-fields/
 Enzymes are, in large part, electrostatic machines: the charges and dipoles organized around an active site create strong, directional electric fields that stabilize transition states and lower reaction barriers. We use molecular simulations to measure these fields and connect them to catalytic function, with a focus on enzymes that act on synthetic polymers and environmental pollutants.
 
 <figure>
-  <img src="{{ '/assets/img/research/enzyme-electric-fields.svg' | relative_url }}" alt="Illustration: Enzymes & Electric Fields">
+  <img src="{{ '/assets/img/research/enzyme-electric-fields.png' | relative_url }}" alt="Illustration: Enzymes & Electric Fields">
 </figure>
 
 ## Related publications
