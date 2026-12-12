@@ -17,15 +17,15 @@ description: >-
 #  • Qualquer outro repositório    -> url: "https://NOME.github.io", baseurl: "/nome-do-repositorio"
 #  • Domínio próprio (arquivo CNAME) -> url: "https://lasim.suauniversidade.br", baseurl: ""
 # ---------------------------------------------------------------------
-url: "https://lasim-lab.github.io"
-baseurl: ""
+url: "https://lasim-ufv.github.io"
+baseurl: "/lasim_ufv"
 
 # ---------------------------------------------------------------------
 #  Instituição, endereço e contato (aparecem no rodapé)
 # ---------------------------------------------------------------------
 institution:
   name: Department of Biochemistry and Molecular Biology – Federal University of Viçosa
-  name_pt: Departamento de Biouímica e Biologia Molecular – Universidade Federal de Viçosa
+  name_pt: Departamento de Bioquímica e Biologia Molecular – Universidade Federal de Viçosa
   url: https://www.ufv.br
 address:
   - CCB II, Room 226
