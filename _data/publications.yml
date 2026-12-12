@@ -12,15 +12,6 @@
   pages: "7323–7333"
   doi: "10.1021/acs.jpcb.6c02031"
 
-- year: 2026
-  authors: "Marcelo D. Polêto"
-  title: "test"
-  journal: "The Journal of Physical Chemistry A"
-  volume: "130"
-  issue: "29"
-  pages: "7323–7333"
-  doi: "10.1021/acs.jpcb.6c02031"
-
 - year: 2025
   authors: "Haley Michel, Marcelo D. Polêto, Justin Lemkul"
   title: "Running Gaussian-accelerated Molecular Dynamics Simulations in NAMD [Article v1.0]"

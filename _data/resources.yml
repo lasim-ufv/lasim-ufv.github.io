@@ -17,39 +17,35 @@
   title_en: Software & Code
   title_pt: Softwares e Códigos
   items:
-    - title: example-analysis-toolkit
-      description_en: Python scripts to analyse molecular dynamics trajectories (RMSD, contacts, clustering).
-      description_pt: Scripts em Python para analisar trajetórias de dinâmica molecular (RMSD, contatos, agrupamento).
-      url: https://github.com/
-      tags: [Python, MDAnalysis]
-      license: MIT
-    - title: example-force-field-parameters
-      description_en: Force-field parameters developed by the group, ready to use with GROMACS and AMBER.
-      description_pt: Parâmetros de campo de força desenvolvidos pelo grupo, prontos para GROMACS e AMBER.
-      url: https://github.com/
-      tags: [GROMACS, AMBER]
-      license: CC-BY 4.0
+    - title: TUPÃ
+      description_en: Python algorithm that calculates electric fields at any point inside the simulation box throughout MD trajectories.
+      description_pt: Algoritmo em Python para calcular campos elétricos ao longo de trajetórias de simulações de DM.
+      url: https://github.com/lasim-ufv/tupa
+      tags: [Python, MDAnalysis, Numpy]
+      license: GNU General Public License v3.0
+
 
 - id: data
   icon: data
-  title_en: Datasets
-  title_pt: Conjuntos de Dados
+  title_en: Force Field Parameters
+  title_pt: Campos de Força
   items:
-    - title: Example dataset of optimized geometries
-      description_en: Optimized structures and energies used in our publications, deposited on Zenodo.
-      description_pt: Estruturas otimizadas e energias usadas em nossas publicações, depositadas no Zenodo.
-      url: https://zenodo.org/
-      tags: [DFT, XYZ]
-      license: CC-BY 4.0
+    - title: CHARMM Drude parameters for PET polymer
+      description_en: Drude parameters developed to model PET polymer and related molecular fragments.
+      description_pt: Parâmetros Drude para modelar polímero de PET e seus fragmentos moleculares.
+      url: https://github.com/lasim-ufv/drude_petpolymer
+      tags: [Force Field, CHARMM Drude]
+      license: GNU General Public License v3.0
+
 
 - id: teaching
   icon: book
-  title_en: Tutorials & Teaching Material
-  title_pt: Tutoriais e Material Didático
+  title_en: Teaching Material
+  title_pt: Material Didático
   items:
-    - title: Getting started with molecular dynamics
-      description_en: Step-by-step tutorial with example input files (download).
-      description_pt: Tutorial passo a passo com arquivos de entrada de exemplo (download).
-      file: /assets/files/example-tutorial.md
-      tags: [Tutorial]
-      license: CC-BY 4.0
+    - title: BQI 762 - Structural Bioinformatics
+      description_en: Teaching material used in undergrad course BQI 762.
+      description_pt: Material usado na disciplina de pós-graduação BQI 762.
+      url: https://github.com/lasim-ufv/BQI762_structural_bioinformatics
+      tags: [Teaching, Computational Chemistry]
+      license: GNU General Public License v3.0
