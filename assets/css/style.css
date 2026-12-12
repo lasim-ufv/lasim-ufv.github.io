@@ -351,7 +351,7 @@ a.card-link:hover { background: none; }
 .team-section-title { font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: .8rem; }
 .team-section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.75rem; }
-.team-grid--featured { grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); }
+.team-grid--featured { grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); }
 .member { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: box-shadow .25s, transform .25s, border-color .25s; display: flex; flex-direction: column; }
 .member:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: var(--green); }
 .member-photo { aspect-ratio: 1 / 1; background: var(--band); overflow: hidden; }
@@ -365,7 +365,9 @@ a.card-link:hover { background: none; }
 .member-links a:hover { background: var(--lime); }
 .member-links .icon { width: 17px; height: 17px; }
 .team-grid--featured .member { flex-direction: row; }
-.team-grid--featured .member-photo { width: 42%; flex: none; aspect-ratio: auto; min-height: 260px; }
+.team-grid--featured .member-photo { width: clamp(220px, 26%, 300px); flex: none; aspect-ratio: 1 / 1; align-self: flex-start; }
+.team-grid--featured .member-body { padding: 1.5rem 1.75rem; }
+.team-grid--featured .member-bio { max-width: 80ch; }
 .alumni-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .9rem 2rem; }
 .alumni-list li { display: flex; flex-direction: column; padding: .8rem 1rem; border-left: 4px solid var(--green); background: var(--band); font-size: .94rem; }
 .alumni-list strong { color: var(--green); }
@@ -474,8 +476,6 @@ a.card-link:hover { background: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-about { grid-column: 1 / -1; }
   .split { grid-template-columns: 1fr; }
-  .team-grid--featured .member { flex-direction: column; }
-  .team-grid--featured .member-photo { width: 100%; min-height: 0; aspect-ratio: 1 / 1; }
 }
 @media (max-width: 600px) {
   body { font-size: 1rem; }
@@ -488,6 +488,9 @@ a.card-link:hover { background: none; }
   .pub-image { grid-column: 2; width: 120px; }
   .team-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
   .team-grid--featured { grid-template-columns: 1fr; }
+  .team-grid--featured .member { flex-direction: column; }
+  .team-grid--featured .member-photo { width: 100%; }
+  .team-grid--featured .member-body { padding: 1.1rem 1.2rem 1.25rem; }
   .member-body { padding: .9rem; }
   .member-bio { display: none; }
   .team-grid--featured .member-bio { display: block; }
