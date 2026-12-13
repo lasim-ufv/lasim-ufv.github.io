@@ -20,7 +20,6 @@
       photo: assets/img/team/mdpoleto.jpg
       email: mdpoleto@ufv.br
       bio_en: Marcelo is a computational biochemist with a B.Sc. from the Federal University of Viçosa (UFV) and a Ph.D. from the Federal University of Rio Grande do Sul (UFRGS). He was a Postdoctoral Associate at Virginia Tech from 2020 to 2024, working in Prof. Justin Lemkul's research group, developing polarizable CHARMM Drude force fields and their applications in molecular dynamics simulations and enhanced sampling methods. Marcelo joined the Department of Biochemistry and Molecular Biology (DBB) at UFV as an Assistant Professor in 2026, and joined the Institute of Artificial and Computational Intelligence (IDATA) in the same year. Outside of work, Marcelo enjoys playing volleyball, hiking in scenic natural areas, and enjoying the beach.
-
       bio_pt: Marcelo é bioquímico computacional, com Bacharelado em Bioquímica pela Universidade Federal de Viçosa (UFV) e Doutorado pela Universidade Federal do Rio Grande do Sul (UFRGS). Foi pesquisador de pós-doutorado na Virginia Tech de 2020 a 2024, atuando no grupo de pesquisa do Prof. Justin Lemkul, desenvolvendo campos de força polarizáveis do tipo CHARMM Drude e suas aplicações em simulações de dinâmica molecular e métodos de amostragem ampliada. Marcelo ingressou no Departamento de Bioquímica e Biologia Molecular (DBB) da UFV como Professor Assistente em 2026 e no Instituto de Inteligência Artificial e Computacional (IDATA) no mesmo ano. Fora do trabalho, Marcelo gosta de jogar vôlei, fazer trilhas em paisagens naturais e aproveitar a praia.
       links:
         lattes: https://busca-cv-lattes.cnpq.br/curriculo/7168113002462669
@@ -81,9 +80,11 @@
   title_en: Undergraduate Researchers
   title_pt: Iniciação Científica
   members:
-    - name: Iago Kevin
+    - name: Iago Kevin de Souza
       role_en: Undergraduate Researcher (B.Sc. Chemical Engineering)
       role_pt: Aluno de Iniciação Científica (Bac. Eng. Química)
+      bio_en: Biografia curta aqui.
+      bio_pt: Biografia curta aqui (ptbr).
 
 #- id: alumni
 #  title_en: Alumni
