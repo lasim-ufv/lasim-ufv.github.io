@@ -20,7 +20,7 @@ subtitle: Who we are and what drives our research
 
 ## Computational resources
 
-Our group makes use of the UFV HPC, located at the Viçosa Campus, and the SDumont HPC, located at the Computational Science National Lab (LNCC), at Petrópolis - Rio de Janeiro.
+Our group makes use of the UFV HPC, located at the Viçosa Campus, and the SDumont HPC, located at the Scientific Computation National Lab (LNCC), at Petrópolis - Rio de Janeiro.
 
 ## Funding
 

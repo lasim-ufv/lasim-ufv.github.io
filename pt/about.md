@@ -39,12 +39,12 @@ subtitle: Quem somos e o que move nossa pesquisa
 
 ## Recursos computacionais
 
-Descreva aqui a infraestrutura computacional do grupo (cluster local, GPUs, centros nacionais de alto desempenho como o SDumont etc.).
+Nosso grupo faz uso do Cluster da UFV, localizado no Campus Viçosa, e do supercomputador SDumont, localizado no Laboratório Nacional de Computação Científica (LNCC), em Petrópolis - Rio de Janeiro.
 
 ## Financiamento
 
-Agradecemos o apoio de (edite esta lista): CNPq, CAPES, FAPESP / a fundação de amparo do seu estado.
+Agradecemos o apoio do Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq).
 
-## Faça parte
+<!--## Faça parte
 
-Recebemos candidaturas de estudantes e pós-doutorandos motivados. Envie um e-mail para [{{ site.email }}](mailto:{{ site.email }}) com seu currículo e um breve texto sobre seus interesses de pesquisa.
+Recebemos candidaturas de estudantes e pós-doutorandos motivados. Envie um e-mail para [{{ site.email }}](mailto:{{ site.email }}) com seu currículo e um breve texto sobre seus interesses de pesquisa.-->

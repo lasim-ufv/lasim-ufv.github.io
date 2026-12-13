@@ -10,16 +10,6 @@ permalink: /pt/research/force-field-development/
 
 Toda simulação molecular é tão boa quanto o seu campo de força. Desenvolvemos e validamos parâmetros de campos de força aditivos e polarizáveis para biomoléculas e materiais de interesse biotecnológico, como polímeros plásticos e cofatores enzimáticos, para que sua estrutura, dinâmica e interações possam ser simuladas com confiabilidade.
 
-## Questões centrais
-
-- Como combinar dados de mecânica quântica e experimentais para obter parâmetros transferíveis?
-- Quando a polarização eletrônica explícita muda a física de um sistema, e a que custo?
-- Como tornar a parametrização mais rápida, reprodutível e acessível à comunidade?
-
-## Abordagens
-
-Cálculos de referência por mecânica quântica, ajuste automatizado de parâmetros, modelos polarizáveis (CHARMM Drude) e aditivos, validação frente a observáveis experimentais e ferramentas de parametrização de código aberto.
-
 <figure>
   <img src="{{ '/assets/img/research/force-field-development.svg' | relative_url }}" alt="Ilustração: Desenvolvimento de Campos de Força">
 </figure>

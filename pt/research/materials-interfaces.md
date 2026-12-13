@@ -10,16 +10,6 @@ permalink: /pt/research/materials-interfaces/
 
 Plásticos e resíduos industriais se comportam de forma muito diferente das moléculas em solução que a maioria das simulações descreve. Construímos modelos atomísticos de resíduos ambientais, como polímeros e poluentes persistentes, para entender sua estrutura e como interagem com água, superfícies e enzimas em interfaces sólido–líquido.
 
-## Questões centrais
-
-- Como são a estrutura e a dinâmica das cadeias poliméricas na superfície de um resíduo plástico?
-- Como água, íons e poluentes se organizam em interfaces sólido–líquido?
-- Quais propriedades interfaciais controlam a adsorção de enzimas e o acesso aos seus substratos?
-
-## Abordagens
-
-Modelos atomísticos de materiais amorfos e cristalinos, dinâmica molecular aditiva e polarizável, simulações de interfaces e adsorção, e cálculos de energia livre.
-
 <figure>
   <img src="{{ '/assets/img/research/materials-interfaces.svg' | relative_url }}" alt="Ilustração: Materiais e Interfaces">
 </figure>

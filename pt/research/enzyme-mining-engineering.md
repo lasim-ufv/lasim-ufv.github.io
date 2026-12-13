@@ -10,16 +10,6 @@ permalink: /pt/research/enzyme-mining-engineering/
 
 A natureza guarda um enorme reservatório de enzimas, em grande parte inexplorado. Combinamos a mineração de sequências e estruturas com modelagem molecular para encontrar candidatas promissoras, por exemplo para a despolimerização de plásticos, e então projetamos suas estruturas e propriedades eletrostáticas para alcançar atividades que não existem na natureza.
 
-## Questões centrais
-
-- Quais características de sequência e estrutura distinguem as enzimas mais eficientes de uma família?
-- Como priorizar, entre milhares de candidatas, aquelas com maior chance de atuar sobre um substrato-alvo?
-- Quais mutações remodelam o sítio ativo e sua eletrostática para viabilizar catálises inéditas?
-
-## Abordagens
-
-Mineração de bancos de sequências e estruturas, análises filogenéticas e de conservação, predição de estruturas e modelagem por homologia, dinâmica molecular, cálculos de energia livre e desenho orientado pela eletrostática.
-
 <figure>
   <img src="{{ '/assets/img/research/enzyme-mining-engineering.svg' | relative_url }}" alt="Ilustração: Mineração e Engenharia de Enzimas">
 </figure>

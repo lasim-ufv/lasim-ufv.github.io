@@ -10,18 +10,9 @@ permalink: /pt/research/enzyme-electric-fields/
 
 Enzimas são, em grande parte, máquinas eletrostáticas: as cargas e dipolos organizados ao redor do sítio ativo geram campos elétricos intensos e direcionais, que estabilizam estados de transição e reduzem barreiras de reação. Usamos simulações moleculares para medir esses campos e relacioná-los à função catalítica, com foco em enzimas que atuam sobre polímeros sintéticos e poluentes ambientais.
 
-## Questões centrais
-
-- Como os campos elétricos do sítio ativo variam ao longo de uma reação e entre as conformações da enzima?
-- Quais resíduos e moléculas de solvente mais contribuem para o campo que polariza a ligação reativa?
-- Como usar descritores baseados em campos elétricos para projetar racionalmente variantes enzimáticas mais eficientes?
-
-## Abordagens
-
-Dinâmica molecular clássica e polarizável (CHARMM Drude), amostragem avançada, cálculos QM/MM e análises de campo elétrico com ferramentas desenvolvidas pelo grupo, como o **TUPÃ**.
 
 <figure>
-  <img src="{{ '/assets/img/research/enzyme-electric-fields.svg' | relative_url }}" alt="Ilustração: Enzimas e Campos Elétricos">
+  <img src="{{ '/assets/img/research/enzyme-electric-fields.png' | relative_url }}" alt="Ilustração: Enzimas e Campos Elétricos">
 </figure>
 
 ## Publicações relacionadas
