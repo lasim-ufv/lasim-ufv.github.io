@@ -14,3 +14,7 @@ layout: default
     {{ content }}
   </div>
 </div>
+
+{%- if page.join_cta %}
+{% include join-cta.html %}
+{%- endif %}

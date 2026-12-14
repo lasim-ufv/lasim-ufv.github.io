@@ -1,0 +1,10 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+<section class="cta">
+  <div class="container cta-inner">
+    <div>
+      <h2>{{ t.home.join_heading }}</h2>
+      <p>{{ t.home.join_text }}</p>
+    </div>
+    <a class="button button--light" href="mailto:{{ site.email }}">{{ t.home.join_button }}</a>
+  </div>
+</section>
