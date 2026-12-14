@@ -54,12 +54,14 @@ layout: default
   </div>
 </section>
 
-<section class="cta">
-  <div class="container cta-inner">
-    <div>
-      <h2>{{ t.home.join_heading }}</h2>
-      <p>{{ t.home.join_text }}</p>
+<section class="ufv-band">
+  <div class="container ufv-band-inner">
+    <div class="ufv-band-text">
+      <a class="ufv-band-logo" href="{{ site.institution.url }}" target="_blank" rel="noopener">
+        <img src="{{ '/assets/img/ufv-logo.png' | relative_url }}" alt="Universidade Federal de Viçosa" width="369" height="64" loading="lazy">
+      </a>
+      <p><span class="ufv-band-kicker">{{ t.home.ufv_kicker }}</span>{{ t.home.ufv_text }}</p>
     </div>
-    <a class="button button--light" href="mailto:{{ site.email }}">{{ t.home.join_button }}</a>
+    <a class="button" href="{{ site.institution.url }}" target="_blank" rel="noopener">{{ t.home.ufv_button }} <span aria-hidden="true">↗</span></a>
   </div>
 </section>

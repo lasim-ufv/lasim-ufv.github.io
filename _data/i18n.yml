@@ -26,6 +26,9 @@ en:
     join_heading: Join <mark>LaSIM</mark>
     join_text: We are always looking for motivated students and postdocs. Get in touch to learn about open positions.
     join_button: Contact us
+    ufv_kicker: Institution
+    ufv_text: LaSIM is part of the Department of Biochemistry and Molecular Biology at the Federal University of Viçosa (UFV), Brazil.
+    ufv_button: Visit the UFV website
   carousel:
     label: Our projects
     prev: Previous project
@@ -95,6 +98,9 @@ pt:
     join_heading: Faça parte do <mark>LaSIM</mark>
     join_text: Estamos sempre em busca de estudantes e pós-doutorandos motivados. Entre em contato para saber das vagas abertas.
     join_button: Fale conosco
+    ufv_kicker: Instituição
+    ufv_text: O LaSIM faz parte do Departamento de Bioquímica e Biologia Molecular da Universidade Federal de Viçosa (UFV).
+    ufv_button: Visite o site da UFV
   carousel:
     label: Nossos projetos
     prev: Projeto anterior

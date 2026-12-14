@@ -517,3 +517,29 @@ a.card-link:hover { background: none; }
 }
 .value-badge svg { width: 27px; height: 18px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(6, 44, 36, .15); }
 .value-credit { font-family: var(--font-mono); font-size: .7rem; color: var(--text-muted); margin: .6rem 0 0; }
+
+/* ---------- Logo da UFV no cabeçalho ---------- */
+/* O subtítulo do laboratório quebra em duas linhas (ex.: "Molecular Simulations" / "Laboratory") para dar espaço à logo. */
+.brand-sub { white-space: normal; max-width: 23ch; line-height: 1.25; }
+.nav-link { white-space: nowrap; }
+.brand-ufv { display: flex; align-items: center; flex: none; margin-left: -.5rem; padding-left: 1rem; border-left: 1px solid var(--border); }
+.brand-ufv:hover { background: none; opacity: .8; }
+.brand-ufv img { display: block; height: 30px; width: auto; }
+@media (max-width: 1220px) {
+  .site-nav { gap: .6rem; }
+  .nav-link { padding: .4rem .55rem; }
+}
+/* Em telas menores o menu vira o botão ☰ e a logo da UFV sai do cabeçalho (continua na faixa da página inicial). */
+@media (max-width: 1100px) { .brand-ufv { display: none; } }
+
+/* ---------- Faixa da UFV na página inicial ---------- */
+.ufv-band { background: var(--surface); border-top: 1px solid var(--border); padding: 3.5rem 0; }
+.ufv-band-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem 3rem; flex-wrap: wrap; }
+.ufv-band-text { display: flex; align-items: center; gap: 1.5rem 2.5rem; flex-wrap: wrap; }
+.ufv-band-logo { display: block; flex: none; }
+.ufv-band-logo:hover { background: none; opacity: .85; }
+.ufv-band-logo img { display: block; height: 64px; width: auto; max-width: 100%; }
+.ufv-band p { margin: 0; max-width: 48ch; color: var(--text-muted); }
+.ufv-band-kicker { display: block; font-family: var(--font-mono); font-size: .75rem; color: var(--green); margin-bottom: .4rem; }
+.ufv-band-kicker::before { content: "// "; opacity: .7; }
+@media (max-width: 600px) { .ufv-band-logo img { height: 52px; } }
