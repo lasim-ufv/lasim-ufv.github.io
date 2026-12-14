@@ -81,10 +81,16 @@
   title_pt: Iniciação Científica
   members:
     - name: Iago Kevin de Souza
+      photo: assets/img/team/iago_kevin.jpeg
       role_en: Undergraduate Researcher (B.Sc. Chemical Engineering)
       role_pt: Aluno de Iniciação Científica (Bac. Eng. Química)
-      bio_en: Biografia curta aqui.
-      bio_pt: Biografia curta aqui (ptbr).
+      bio_en: Interested in Chemical Engineering, molecular modeling and in applications of computational methods to Chemical Engineering problems.
+      bio_pt: Tem interesse em química computacional, modelagem molecular e na aplicação de métodos computacionais a problemas de Engenharia Química.
+      links:
+        lattes: https://busca-cv-lattes.cnpq.br/curriculo/0646566559946603
+        orcid: https://orcid.org/0009-0002-0091-0998
+
+        
 
 #- id: alumni
 #  title_en: Alumni
