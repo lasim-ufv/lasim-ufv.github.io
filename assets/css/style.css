@@ -533,13 +533,20 @@ a.card-link:hover { background: none; }
 @media (max-width: 1100px) { .brand-ufv { display: none; } }
 
 /* ---------- Faixa da UFV na página inicial ---------- */
+/* Em telas largas: logo | texto | botão numa linha só, nas duas línguas (o texto encolhe, o botão não).
+   Até 960px: logo, texto e botão empilhados. */
 .ufv-band { background: var(--surface); border-top: 1px solid var(--border); padding: 3.5rem 0; }
-.ufv-band-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem 3rem; flex-wrap: wrap; }
-.ufv-band-text { display: flex; align-items: center; gap: 1.5rem 2.5rem; flex-wrap: wrap; }
+.ufv-band-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem 3rem; }
+.ufv-band-text { display: flex; align-items: center; gap: 1.5rem 2.5rem; min-width: 0; }
 .ufv-band-logo { display: block; flex: none; }
 .ufv-band-logo:hover { background: none; opacity: .85; }
 .ufv-band-logo img { display: block; height: 64px; width: auto; max-width: 100%; }
-.ufv-band p { margin: 0; max-width: 48ch; color: var(--text-muted); }
+.ufv-band p { margin: 0; flex: 1 1 auto; min-width: 0; max-width: 48ch; color: var(--text-muted); }
 .ufv-band-kicker { display: block; font-family: var(--font-mono); font-size: .75rem; color: var(--green); margin-bottom: .4rem; }
 .ufv-band-kicker::before { content: "// "; opacity: .7; }
-@media (max-width: 600px) { .ufv-band-logo img { height: 52px; } }
+.ufv-band .button { white-space: nowrap; }
+@media (max-width: 1200px) { .ufv-band-logo img { height: 52px; } .ufv-band-text { gap: 1.5rem 2rem; } .ufv-band-inner { gap: 2rem; } }
+@media (max-width: 960px) {
+  .ufv-band-inner { grid-template-columns: 1fr; justify-items: start; gap: 1.75rem; }
+  .ufv-band-text { flex-direction: column; align-items: flex-start; }
+}
